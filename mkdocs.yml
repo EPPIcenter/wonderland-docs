@@ -52,6 +52,7 @@ nav:
   - Bespoke Pools/Panels: custom-pools.md
   - Pipeline Steps: pipeline-steps.md
   - QC: qc.md
+  - CNV: cnv.md
   - Blog:
     - blog/index.md
     - blog/analysis-blog.md
