@@ -1,33 +1,46 @@
 # Quality Control
 
-For interactive QC visualization and reporting after running the MAD4HATTER pipeline, use [ampseq-qc](https://github.com/EPPIcenter/ampseq-qc). This tool is designed for targeted amplicon sequencing of *Plasmodium* and works with MAD4HATTER pipeline outputs.
+For QC visualization and reporting after running the MAD4HATTER pipeline, use the [ampseqQC](https://github.com/EPPIcenter/ampseq-qc) R package. This tool is designed for targeted amplicon sequencing of *Plasmodium* and works with MAD4HATTER pipeline outputs.
 
-This tool was designed around assessing MAD4HatTeR and PfPHAST sequencing runs, but can be run on pipeline outputs from any panel. 
+This tool was designed around assessing MAD4HatTeR and PfPHAST sequencing runs, but can be run on pipeline outputs from any panel.
 
 ## What It Provides
 
-The QC report is available as a **Quarto Markdown** (`.qmd`) document (or Jupyter Notebook). It produces an HTML report with:
+`ampseqQC` produces an HTML QC report with:
 
-- Summaries of coverage across samples and amplicons  
-- Visualizations of QC metrics  
-- A list of suggested samples for reprep/repooling
-- Filtered outputs
+- Summaries of coverage across samples and amplicons
+- Visualizations of QC metrics
+- Pass, repool, and reprep calls for each sample
+- Control summaries
+- Filtered allele tables
 
 ## What You Need
 
-- **Pipeline outputs** from MAD4HATTER, including `sample_coverage.txt`, `amplicon_coverage.txt`, `allele_data.txt`, `panel_information/amplicon_info.tsv`
-- **Sample manifest** with sample metadata such as sample_name, SampleType, Batch, well position, and parasitemia
+- **Pipeline outputs** from MAD4HATTER, including `sample_coverage.txt`, `amplicon_coverage.txt`, `allele_data.txt`, and `panel_information/amplicon_info.tsv`
+- **Sample manifest** with sample metadata such as `sample_name`, `SampleType`, `Batch`, `Column`, `Row`, and `Parasitemia`
+- **R** and the [Quarto CLI](https://quarto.org/docs/get-started/)
 
 ## How to Use
 
-You need to clone the [ampseq-qc](https://github.com/EPPIcenter/ampseq-qc) repository to your computer before you can edit paths and render the report:
+Install the package from GitHub:
 
-```bash
-git clone https://github.com/EPPIcenter/ampseq-qc.git
+```r
+# install.packages("remotes")
+remotes::install_github("EPPIcenter/ampseq-qc")
 ```
 
-1. Set paths to your MAD4HATTER results directory and sample manifest in the Quarto document
-2. Change any filters you would like to set
-3. Render the document (e.g., in RStudio or via the Quarto extension) to generate the HTML report
+Then render the report:
 
-For installation, required inputs, and detailed usage, see the [ampseq-qc README](https://github.com/EPPIcenter/ampseq-qc).
+```r
+library(ampseqQC)
+
+render_qc_report(
+  results_dir = "path/to/mad4hatter/results",
+  manifest_file = "path/to/manifest.csv",
+  output_dir = "qc_output"
+)
+```
+
+Thresholds can be changed with the arguments of `render_qc_report()`, for example `read_threshold`, `reprep_threshold`, and `repool_threshold`.
+
+For installation, required inputs, and detailed usage, see the [ampseqQC documentation](https://eppicenter.github.io/ampseq-qc/), including [getting started](https://eppicenter.github.io/ampseq-qc/articles/ampseqQC.html) and an [example report](https://eppicenter.github.io/ampseq-qc/example-report/QC_report.html).
