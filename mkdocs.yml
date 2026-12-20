@@ -52,7 +52,10 @@ nav:
   - Bespoke Pools/Panels: custom-pools.md
   - Pipeline Steps: pipeline-steps.md
   - QC: qc.md
-  - CNV: cnv.md
+  - Analysis:
+    - analysis.md
+    - CNV: cnv.md
+    - Population-level drug resistance: drugres.md
   - Blog:
     - blog/index.md
     - blog/analysis-blog.md
