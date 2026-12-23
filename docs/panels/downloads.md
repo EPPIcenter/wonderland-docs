@@ -6,7 +6,7 @@ description: BED files, target lists, protocols and supplementary data for MAD4H
 
 ## Targets and primers
 
-- [All targets and primers](../assets/pools/targets.csv){ download="mad4hatter_pfphast_targets.csv" } (CSV), for every released pool
+- [All targets and primers](../assets/pools/targets.csv){ download="mad4hatter_pfphast_targets.csv" } (CSV), for every released pool, and for M1.2 and M2.2, which are under validation
 - [Diversity targets](../assets/pools/diversity.csv){ download="diversity_targets.csv" } (CSV), with genes and heterozygosity
 
 ## BED files
@@ -31,6 +31,18 @@ description: BED files, target lists, protocols and supplementary data for MAD4H
 <tr><td><b>M1</b>.addon</td><td>4</td><td><a href="../../assets/downloads/bed/M1.addon.inserts.bed" download>Inserts</a></td><td><a href="../../assets/downloads/bed/M1.addon.amplicons.bed" download>Amplicons</a></td><td><a href="../../assets/downloads/bed/M1.addon.primers.bed" download>Primers</a></td></tr>
 </tbody></table>
 
+### PfPHAST version 2 (under validation)
+
+These pools are [not ready to use yet](pools-and-targets.md#pfphast-version-2-under-validation), and their targets may still change.
+
+<table><thead><tr><th>Pool</th><th>Targets</th><th>Between primers</th><th>With primers</th><th>Primers only</th></tr></thead><tbody>
+<tr><td><b>M1</b>.2 + <b>M2</b>.2</td><td>71</td><td><a href="../../assets/downloads/bed/PfPHAST_v2_under_validation_M1.2_M2.2.inserts.bed" download>Inserts</a></td><td><a href="../../assets/downloads/bed/PfPHAST_v2_under_validation_M1.2_M2.2.amplicons.bed" download>Amplicons</a></td><td><a href="../../assets/downloads/bed/PfPHAST_v2_under_validation_M1.2_M2.2.primers.bed" download>Primers</a></td></tr>
+<tr><td><b>M1</b>.2</td><td>50</td><td><a href="../../assets/downloads/bed/M1.2.inserts.bed" download>Inserts</a></td><td><a href="../../assets/downloads/bed/M1.2.amplicons.bed" download>Amplicons</a></td><td><a href="../../assets/downloads/bed/M1.2.primers.bed" download>Primers</a></td></tr>
+<tr><td><b>M2</b>.2</td><td>21</td><td><a href="../../assets/downloads/bed/M2.2.inserts.bed" download>Inserts</a></td><td><a href="../../assets/downloads/bed/M2.2.amplicons.bed" download>Amplicons</a></td><td><a href="../../assets/downloads/bed/M2.2.primers.bed" download>Primers</a></td></tr>
+</tbody></table>
+
+### About these files
+
 - *P. falciparum* coordinates are on 3D7. Targets for other species are on their own reference genomes, named in the first column.
 - A target that is in more than one of the pools appears once in a combination.
 
@@ -46,4 +58,4 @@ description: BED files, target lists, protocols and supplementary data for MAD4H
 
 ## For the pipeline
 
-The pipeline already includes these pools, so you don't need to download anything to [run it](../execution.md#pre-configured-pools). Its own panel files are [on GitHub](https://github.com/EPPIcenter/mad4hatter/tree/main/panel_information).
+The pipeline already includes the released pools, so you don't need to download anything to [run it](../execution.md#pre-configured-pools). Its own panel files are [on GitHub](https://github.com/EPPIcenter/mad4hatter/tree/main/panel_information).

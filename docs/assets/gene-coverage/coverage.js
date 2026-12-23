@@ -8,13 +8,14 @@
     ["PfPHAST", { M1: "reaction 1", M2: "reaction 2" }],
   ];
   const REACTIONS = PANELS.flatMap((p) => Object.keys(p[1]));
-  const POOLS = ["R1.1", "R1.2", "R2.1", "M1.1", "M2.1"];
-  const PAIRS = [["R1.2", "R2.1"], ["M1.1", "M2.1"]];
+  const POOLS = ["R1.1", "R1.2", "R2.1", "M1.1", "M1.2", "M2.1", "M2.2"];
+  const PAIRS = [["R1.2", "R2.1"], ["M1.1", "M2.1"], ["M1.2", "M2.2"]];
   const CLASS = { v: "WHO validated", c: "WHO candidate", o: "WHO potential", r: "codon of interest" };
   const LEFT = 104, RIGHT = 16, MIN_WIDTH = 900;
 
   const rx = (pool) => pool.slice(0, 2);
   const name = (pool) => `${rx(pool)}<span class="v">${pool.slice(2)}</span>`; // the version isn't bold
+  const testing = (pool) => IN_VALIDATION.includes(pool);
   const color = (pool) => `var(--gs-${rx(pool).toLowerCase()})`;
   const reads = (a, m) => a.c[0] <= m.c && m.c <= a.c[1];
   const inPool = (list, pool) => list.filter((a) => a.p.includes(pool));
@@ -24,7 +25,7 @@
   const halo = 'stroke="var(--md-default-bg-color)" stroke-width="4" paint-order="stroke"';
   const strong = 'style="font-weight:600;fill:var(--gs-ink)"';
 
-  // Amplicons in the released resistance and PfPHAST pools, with 1-based ends
+  // Amplicons in the resistance and PfPHAST pools, with 1-based ends
   const amplicons = targets.filter((t) => t.poolList.some((p) => POOLS.includes(p))).map((t) => ({
     n: t.target, ch: t.chromosome, p: POOLS.filter((p) => t.poolList.includes(p)), f: t.fwd_primer, r: t.rev_primer,
     lo: +t.amplicon_start + 1, hi: +t.amplicon_end, il: +t.insert_start + 1, ih: +t.insert_end, gene: t.gene, reason: t.reason,
@@ -84,6 +85,7 @@
     });
     rows.forEach((r) => {
       svg += `<line x1="14" x2="${W - RIGHT}" y1="${r.y}" y2="${r.y}" stroke="var(--gs-line)"/>` + text(14, r.y + 17, `${rx(r.pool)}<tspan font-weight="400">${r.pool.slice(2)}</tspan>`, strong);
+      if (testing(r.pool)) svg += text(14, r.y + 30, "under validation", 'style="font-size:10px"');
       if (!r.items.length) svg += text(LEFT + 8, r.y + 17, "no amplicon");
     });
     return { rows, svg, bottom: y };
@@ -95,7 +97,8 @@
     const w = Math.max(3, i1 - i0);
     return `<g><title>${title}</title><rect x="${x0 - 3}" y="${y - 3}" width="${x1 - x0 + 6}" height="28" fill="transparent"/>`
       + `<line x1="${x0}" x2="${x1}" y1="${y + 6}" y2="${y + 6}" stroke="var(--gs-mute)" stroke-width="4"/>`
-      + `<rect x="${i0}" y="${y}" width="${w}" height="12" rx="2" fill="${color(pool)}"/></g>`;
+      + (testing(pool) ? `<rect x="${i0}" y="${y}" width="${w}" height="12" rx="2" fill="var(--md-default-bg-color)"/>` : "")
+      + `<rect x="${i0}" y="${y}" width="${w}" height="12" rx="2" fill="${color(pool)}"${testing(pool) ? ` fill-opacity=".35" stroke="${color(pool)}" stroke-width="1.5"` : ""}/></g>`;
   }
 
   function finish(svg, W, bottom, body) {
@@ -231,6 +234,7 @@
 
   function legend(d) {
     const it = REACTIONS.filter((r) => d.A.some((a) => a.p.some((p) => rx(p) === r))).map((r) => `<i style="background:${color(r)}"></i>${r} amplicon`);
+    if (d.A.some((a) => a.p.some(testing))) it.push(`<i style="background:color-mix(in srgb, ${color("M1")} 35%, transparent);outline:1.5px solid ${color("M1")}"></i>under validation`);
     it.push('<i style="background:var(--gs-mute);height:5px"></i>primer');
     const line = { v: "2px solid var(--gs-orange)", c: "2px dashed var(--gs-orange)", o: "2px solid var(--gs-violet)", r: "2px dotted var(--gs-mute)" };
     for (const k of "vcor") if ((d.M || []).some((m) => m.k === k)) it.push(`<u style="border-left:${line[k]}"></u>${CLASS[k]}`);
@@ -241,7 +245,7 @@
 
   const table = (head, rows) => `<thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
   const details = (title, html, cls = "") => `<details><summary>${title}</summary><div class="gs-scroll"><table class="gs-table ${cls}">${html}</table></div></details>`;
-  const primers = (a) => [a.p.join(", "), `<code>${a.f}</code>`, `<code>${a.r}</code>`];
+  const primers = (a) => [a.p.map((p) => (testing(p) ? p + "*" : p)).join(", "), `<code>${a.f}</code>`, `<code>${a.r}</code>`];
   const PRIMER_HEAD = ["Pools", "Left primer (+)", "Right primer (−)"];
   const svgBox = (label) => `<div class="gs-scroll"><svg role="img" aria-label="${label}"></svg></div>`;
   function draw(svg, fn) {
@@ -254,7 +258,7 @@
     const g = el.dataset.gene, d = D.genes[g];
     const yes = (p, m) => (inPool(d.A, p).some((a) => reads(a, m)) ? "yes" : "–");
     el.innerHTML = legend(d) + svgBox(`${g} gene with exons, marker codons and the amplicons of each pool`)
-      + (d.M.length ? details(`${g} markers read by each pool`, table(["Marker", "Class", ...POOLS.map(name)], d.M.map((m) => [`<b>${m.l}</b>`, CLASS[m.k] + (m.n ? `<br><small>${m.n}</small>` : ""), ...POOLS.map((p) => yes(p, m))]))) : "")
+      + (d.M.length ? details(`${g} markers read by each pool`, table(["Marker", "Class", ...POOLS.map((p) => name(p) + (testing(p) ? "*" : ""))], d.M.map((m) => [`<b>${m.l}</b>`, CLASS[m.k] + (m.n ? `<br><small>${m.n}</small>` : ""), ...POOLS.map((p) => yes(p, m))]))) : "")
       + details(`${g} amplicons and primers`, table(["Amplicon", "Codons", ...PRIMER_HEAD], d.A.map((a) => [a.n, `${a.c[0]}–${a.c[1]}`, ...primers(a)])), "gs-wide");
     const svg = el.querySelector("svg");
     draw(svg, () => drawGene(svg, g, d));
@@ -287,7 +291,7 @@
     const { gene, region } = el.dataset, d = gene ? D.genes[gene] : D.regions[region], name = gene || d.title;
     return [`<a href="#${name.toLowerCase()}">${name}</a>`, d.M?.length || "–", ...PAIRS.map((pair) => cover(d, pair))];
   });
-  document.getElementById("gs-overview").innerHTML = table(["Gene", "Codons marked", `MAD4HatTeR (${PAIRS[0].map(name).join(" + ")})`, `PfPHAST (${PAIRS[1].map(name).join(" + ")})`], overview);
+  document.getElementById("gs-overview").innerHTML = table(["Gene", "Codons marked", `MAD4HatTeR (${PAIRS[0].map(name).join(" + ")})`, `PfPHAST (${PAIRS[1].map(name).join(" + ")})`, `PfPHAST version 2, under validation (${PAIRS[2].map(name).join(" + ")})`], overview);
 
   // The page grew after loading, so go back to the gene in the address
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();

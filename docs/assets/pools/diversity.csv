@@ -15,23 +15,23 @@ Pf3D7_03_v3-0085539-0085723,D1.1,PF3D7_0301400,,"Plasmodium exported protein, un
 Pf3D7_03_v3-0515440-0515629,D1.1,PF3D7_0312100,,E3 ubiquitin-protein ligase,coding,1,0.566,0.639,0.562,0.464,0.550,0.056,0.544,0.034,
 Pf3D7_03_v3-0653993-0654177,D1.1,PF3D7_0316200,,"conserved Plasmodium protein, unknown function",coding,2,0.548,0.530,0.521,0.552,0.531,0.254,0.468,0.076,
 Pf3D7_03_v3-0855455-0855664,D1.1,PF3D7_0320400,Cap380,oocyst capsule protein Cap380,coding,2,0.630,0.585,0.640,0.544,0.549,0.010,0.017,0.040,
-Pf3D7_03_v3-0891585-0891794,D1.1;M1.1,PF3D7_0321300,,"conserved Plasmodium protein, unknown function",coding,4,0.865,0.849,0.858,0.864,0.841,0.591,0.520,0.715,0.85
+Pf3D7_03_v3-0891585-0891794,D1.1;M1.1;M1.2,PF3D7_0321300,,"conserved Plasmodium protein, unknown function",coding,4,0.865,0.849,0.858,0.864,0.841,0.591,0.520,0.715,0.85
 Pf3D7_04_v3-0109961-0110151,D1.1,PF3D7_0401900,ACS6,acyl-CoA synthetase,coding,3,0.751,0.795,0.736,0.712,0.778,0.444,0.605,0.411,
-Pf3D7_04_v3-0115483-0115652,D1.1;M1.1,PF3D7_0402000,,"Plasmodium exported protein (PHISTa), unknown function",coding,9,0.843,0.851,0.852,0.850,0.841,0.416,0.672,0.410,0.84
+Pf3D7_04_v3-0115483-0115652,D1.1;M1.1;M1.2,PF3D7_0402000,,"Plasmodium exported protein (PHISTa), unknown function",coding,9,0.843,0.851,0.852,0.850,0.841,0.416,0.672,0.410,0.84
 Pf3D7_04_v3-0133612-0133801,D1.1,PF3D7_0402200,SURF4.1,"surface-associated interspersed protein 4.1 (SURFIN 4.1), pseudogene",non-coding part of gene,12,0.571,0.506,0.608,0.512,0.448,0.896,0.771,0.572,
 Pf3D7_04_v3-0133960-0134121,D1.1,PF3D7_0402200,SURF4.1,"surface-associated interspersed protein 4.1 (SURFIN 4.1), pseudogene",non-coding part of gene,2,0.549,0.522,0.550,0.509,0.509,0.507,0.326,0.264,
 Pf3D7_04_v3-0140349-0140516,D1.1,PF3D7_0402300,RH1,reticulocyte binding protein homologue 1,coding,1,0.508,0.506,0.510,0.520,0.497,0.170,0.649,0.425,
 Pf3D7_04_v3-0141761-0141957,D1.1,PF3D7_0402300,RH1,reticulocyte binding protein homologue 1,coding,3,0.631,0.763,0.664,0.758,0.707,0.314,0.432,0.711,
 Pf3D7_04_v3-0284153-0284333,D1.1,PF3D7_0405300,LISP2,"liver specific protein 2, putative",coding,5,0.587,0.598,0.594,0.547,0.604,0.572,0.278,0.479,
 Pf3D7_04_v3-0316623-0316825,D1.1,PF3D7_0405900,ASP,apical sushi protein,coding,1,0.446,0.208,0.418,0.336,0.057,0.106,0.007,0.044,
-Pf3D7_04_v3-0544486-0544685,D1.1;M1.1,PF3D7_0412300,,"phosphopantothenoylcysteine synthetase, putative",coding,6,0.801,0.810,0.799,0.787,0.812,0.763,0.637,0.742,0.79
+Pf3D7_04_v3-0544486-0544685,D1.1;M1.1;M1.2,PF3D7_0412300,,"phosphopantothenoylcysteine synthetase, putative",coding,6,0.801,0.810,0.799,0.787,0.812,0.763,0.637,0.742,0.79
 Pf3D7_04_v3-0648096-0648299,D1.1,PF3D7_0414200,PLC3,calmodulin-like protein,coding,3,0.591,0.565,0.579,0.564,0.559,0.510,0.423,0.474,
 Pf3D7_04_v3-0900558-0900729,D1.1,PF3D7_0420000,,"zinc finger protein, putative",coding,2,0.536,0.575,0.556,0.618,0.578,0.450,0.035,0.348,
-Pf3D7_04_v3-1005970-1006155,D1.1;M2.1,PF3D7_0422200,,erythrocyte membrane-associated antigen,coding,5,0.751,0.771,0.766,0.768,0.771,0.590,0.573,0.410,0.74
+Pf3D7_04_v3-1005970-1006155,D1.1;M2.1;M2.2,PF3D7_0422200,,erythrocyte membrane-associated antigen,coding,5,0.751,0.771,0.766,0.768,0.771,0.590,0.573,0.410,0.74
 Pf3D7_04_v3-1037676-1037859,D1.1,PF3D7_0422500,BRR2,"pre-mRNA-splicing helicase BRR2, putative",coding,1,0.503,0.496,0.499,0.512,0.492,0.424,0.385,0.505,
 Pf3D7_04_v3-1113421-1113612,D1.1,PF3D7_0424600,,Plasmodium exported protein (PHISTb),coding,7,0.666,0.612,0.705,0.599,0.545,0.750,0.677,0.694,
 Pf3D7_05_v3-0213059-0213219,D1.1,PF3D7_0505000,,"MMS19-like protein, putative",coding,5,0.838,0.746,0.823,0.793,0.660,0.325,0.518,0.299,
-Pf3D7_05_v3-0350840-0351019,D1.1;M2.1,PF3D7_0508500,ND6,"ND6 protein, putative",coding,3,0.783,0.766,0.793,0.763,0.740,0.662,0.710,0.738,0.74
+Pf3D7_05_v3-0350840-0351019,D1.1;M2.1;M2.2,PF3D7_0508500,ND6,"ND6 protein, putative",coding,3,0.783,0.766,0.793,0.763,0.740,0.662,0.710,0.738,0.74
 Pf3D7_05_v3-0369705-0369916,D1.1,PF3D7_0508900,AAP6,protein AAP6,coding,2,0.571,0.537,0.553,0.535,0.530,0.515,0.520,0.481,
 Pf3D7_05_v3-0395919-0396103,D1.1,PF3D7_0509400,RNAPI,RNA polymerase I,coding,4,0.839,0.850,0.840,0.827,0.846,0.335,0.708,0.349,
 Pf3D7_05_v3-0550834-0551043,D1.1,PF3D7_0512800,,"conserved Plasmodium protein, unknown function",coding,3,0.754,0.742,0.757,0.748,0.717,0.424,0.487,0.379,
@@ -39,11 +39,11 @@ Pf3D7_05_v3-0641162-0641373,D1.1,PF3D7_0515500,GEP1,"gametogenesis essential pro
 Pf3D7_05_v3-0668787-0668979,D1.1,PF3D7_0516100,ATPase1,cation-transporting ATPase 1,coding,4,0.861,0.833,0.839,0.830,0.812,0.599,0.666,0.206,
 Pf3D7_05_v3-0796550-0796728,D1.1,PF3D7_0519300,COX10,protoheme IX farnesyltransferase,coding,2,0.722,0.741,0.724,0.732,0.738,0.287,0.597,0.273,
 Pf3D7_05_v3-1188488-1188673,D1.1,PF3D7_0529000,TIP,"T-cell immunomodulatory protein homolog, putative",coding,4,0.829,0.825,0.839,0.834,0.809,0.033,0.691,0.097,
-Pf3D7_05_v3-1322131-1322313,D1.1;M1.1,,,,between genes,5,0.804,0.795,0.802,0.794,0.790,0.797,0.785,0.816,0.79
+Pf3D7_05_v3-1322131-1322313,D1.1;M1.1;M1.2,,,,between genes,5,0.804,0.795,0.802,0.794,0.790,0.797,0.785,0.816,0.79
 Pf3D7_06_v3-0145317-0145502,D1.1,PF3D7_0603600,,"male development protein MD4, putative",coding,4,0.573,0.591,0.588,0.582,0.593,0.582,0.417,0.534,
 Pf3D7_06_v3-0176138-0176305,D1.1,PF3D7_0604100,SIP2,AP2 domain transcription factor,coding,7,0.716,0.724,0.713,0.705,0.729,0.251,0.662,0.407,
 Pf3D7_06_v3-0416486-0416688,D1.1,PF3D7_0609700,KIC6,protein KIC6,coding,1,0.454,0.400,0.461,0.382,0.368,0.154,0.367,0.288,
-Pf3D7_06_v3-0532194-0532380,D1.1;M1.1,PF3D7_0612900,NOG1,"nucleolar GTP-binding protein 1, putative",coding,4,0.822,0.834,0.820,0.838,0.838,0.632,0.500,0.640,0.8
+Pf3D7_06_v3-0532194-0532380,D1.1;M1.1;M1.2,PF3D7_0612900,NOG1,"nucleolar GTP-binding protein 1, putative",coding,4,0.822,0.834,0.820,0.838,0.838,0.632,0.500,0.640,0.8
 Pf3D7_06_v3-0851515-0851740,D1.1,PF3D7_0620400,MSP10,merozoite surface protein 10,coding,4,0.746,0.530,0.758,0.492,0.363,0.120,0.409,0.295,
 Pf3D7_06_v3-1115931-1116136,D1.1,PF3D7_0627800,ACAS,acetyl-CoA synthetase,coding,4,0.570,0.594,0.558,0.578,0.581,0.139,0.008,0.011,
 Pf3D7_06_v3-1128590-1128771,D1.1,PF3D7_0628100,HECT1,"HECT domain-containing protein 1, putative",coding,1,0.553,0.456,0.541,0.481,0.366,0.422,0.000,0.320,
@@ -65,7 +65,7 @@ Pf3D7_07_v3-1044011-1044195,D1.1,PF3D7_0724700,BDP6,"bromodomain protein 6, puta
 Pf3D7_07_v3-1066693-1066879,D1.1,PF3D7_0725100,,"conserved Plasmodium membrane protein, unknown function",coding,2,0.514,0.531,0.508,0.511,0.541,0.513,0.598,0.211,
 Pf3D7_07_v3-1149398-1149585,D1.1,PF3D7_0727000,VPS53,"vacuolar protein sorting-associated protein 53, putative",coding,4,0.621,0.462,0.602,0.536,0.377,0.581,0.486,0.461,
 Pf3D7_08_v3-0102308-0102500,D1.1,PF3D7_0801300,WARP,von Willebrand factor A domain-related protein,coding,4,0.754,0.717,0.729,0.722,0.705,0.265,0.477,0.372,
-Pf3D7_08_v3-0336453-0336618,D1.1;M2.1,PF3D7_0806200,DPY19,Dpy-19-like C-mannosyltransferase,coding,3,0.773,0.769,0.769,0.738,0.771,0.568,0.472,0.385,0.75
+Pf3D7_08_v3-0336453-0336618,D1.1;M2.1;M2.2,PF3D7_0806200,DPY19,Dpy-19-like C-mannosyltransferase,coding,3,0.773,0.769,0.769,0.738,0.771,0.568,0.472,0.385,0.75
 Pf3D7_08_v3-0399718-0399934,D1.1,PF3D7_0807800,RPN10,"26S proteasome regulatory subunit RPN10, putative",coding,3,0.625,0.589,0.605,0.582,0.581,0.592,0.569,0.553,
 Pf3D7_08_v3-0412833-0413029,D1.1,PF3D7_0808100,,"AP-3 complex subunit delta, putative",coding,3,0.651,0.685,0.650,0.689,0.686,0.295,0.440,0.681,
 Pf3D7_08_v3-0476264-0476442,D1.1,PF3D7_0809400,,"conserved protein, unknown function",coding,2,0.526,0.557,0.536,0.546,0.563,0.538,0.474,0.492,
@@ -73,8 +73,8 @@ Pf3D7_08_v3-0585363-0585562,D1.1,PF3D7_0811600,,"protein MAP1, putative",coding,
 Pf3D7_08_v3-0585735-0585916,D1.1,PF3D7_0811600,,"protein MAP1, putative",coding,2,0.491,0.397,0.532,0.329,0.063,0.174,0.578,0.397,
 Pf3D7_08_v3-0586024-0586233,D1.1,PF3D7_0811600,,"protein MAP1, putative",coding,1,0.500,0.281,0.502,0.187,0.025,0.011,0.000,0.254,
 Pf3D7_08_v3-1056702-1056878,D1.1,PF3D7_0824200,,"conserved Plasmodium protein, unknown function",coding,3,0.563,0.485,0.568,0.485,0.437,0.634,0.644,0.591,
-Pf3D7_08_v3-1099750-1099944,D1.1;M1.1,PF3D7_0825500,KRI1,"protein KRI1, putative",coding,3,0.763,0.771,0.787,0.781,0.762,0.340,0.479,0.145,0.77
-Pf3D7_08_v3-1176345-1176524,D1.1;M2.1,PF3D7_0827100,IF2c,"translation initiation factor IF-2, putative",coding,3,0.777,0.766,0.774,0.762,0.762,0.391,0.654,0.210,0.76
+Pf3D7_08_v3-1099750-1099944,D1.1;M1.1;M1.2,PF3D7_0825500,KRI1,"protein KRI1, putative",coding,3,0.763,0.771,0.787,0.781,0.762,0.340,0.479,0.145,0.77
+Pf3D7_08_v3-1176345-1176524,D1.1;M2.1;M2.2,PF3D7_0827100,IF2c,"translation initiation factor IF-2, putative",coding,3,0.777,0.766,0.774,0.762,0.762,0.391,0.654,0.210,0.76
 Pf3D7_08_v3-1313119-1313308,D1.1,PF3D7_0830800,SURF8.2,surface-associated interspersed protein 8.2 (SURFIN 8.2),coding,2,0.521,0.500,0.499,0.505,0.500,0.505,0.498,0.512,
 Pf3D7_08_v3-1314743-1314953,D1.1,PF3D7_0830800,SURF8.2,surface-associated interspersed protein 8.2 (SURFIN 8.2),coding,3,0.546,0.564,0.576,0.557,0.558,0.634,0.098,0.688,
 Pf3D7_08_v3-1344650-1344813,D1.1,PF3D7_0831400,,"Plasmodium exported protein, unknown function",coding,3,0.715,0.527,0.762,0.734,0.223,0.269,0.349,0.232,
@@ -84,7 +84,7 @@ Pf3D7_09_v3-0164074-0164287,D1.1,PF3D7_0903500,NUP138,"nucleoporin NUP138, putat
 Pf3D7_09_v3-0202886-0203076,D1.1,PF3D7_0904300,,"conserved protein, unknown function",coding,3,0.761,0.740,0.738,0.766,0.737,0.106,0.637,0.070,
 Pf3D7_09_v3-0270941-0271136,D1.1,PF3D7_0905400,RhopH3,high molecular weight rhoptry protein 3,coding,4,0.644,0.531,0.631,0.611,0.465,0.093,0.482,0.129,
 Pf3D7_09_v3-0516766-0516980,D1.1,PF3D7_0911300,CRMP1,cysteine repeat modular protein 1,coding,1,0.416,0.461,0.446,0.504,0.274,0.078,0.008,0.012,
-Pf3D7_09_v3-0595860-0596063,D1.1;M1.1,PF3D7_0913900,RRSapi,"arginine--tRNA ligase, putative",coding,6,0.878,0.858,0.874,0.874,0.843,0.494,0.668,0.246,0.84
+Pf3D7_09_v3-0595860-0596063,D1.1;M1.1;M1.2,PF3D7_0913900,RRSapi,"arginine--tRNA ligase, putative",coding,6,0.878,0.858,0.874,0.874,0.843,0.494,0.668,0.246,0.84
 Pf3D7_09_v3-0685587-0685792,D1.1,PF3D7_0916400,,"conserved Plasmodium protein, unknown function",coding,2,0.663,0.676,0.651,0.687,0.683,0.138,0.303,0.275,
 Pf3D7_09_v3-1015130-1015317,D1.1,PF3D7_0925100,,"conserved Plasmodium protein, unknown function",coding,3,0.626,0.671,0.628,0.506,0.665,0.691,0.221,0.680,
 Pf3D7_09_v3-1406371-1406581,D1.1,PF3D7_0935600,GIG,gametocytogenesis-implicated protein,coding,5,0.664,0.479,0.618,0.595,0.347,0.480,0.619,0.601,
@@ -92,9 +92,9 @@ Pf3D7_10_v3-0992362-0992570,D1.1,PF3D7_1023700,,"conserved Plasmodium protein, u
 Pf3D7_10_v3-0992621-0992836,D1.1,PF3D7_1023700,,"conserved Plasmodium protein, unknown function",coding,1,0.306,0.303,0.337,0.300,0.288,0.031,0.279,0.009,
 Pf3D7_10_v3-1386689-1386876,D1.1,PF3D7_1035000,,"U2 snRNA/tRNA pseudouridine synthase, putative",coding,4,0.610,0.600,0.603,0.672,0.589,0.690,0.219,0.701,
 Pf3D7_10_v3-1392399-1392588,D1.1,PF3D7_1035100,,"probable protein, unknown function",coding,7,0.661,0.656,0.673,0.664,0.646,0.730,0.485,0.799,
-Pf3D7_10_v3-1414369-1414565,D1.1;M2.1,PF3D7_1035700,DBLMSP,duffy binding-like merozoite surface protein,coding,5,0.778,0.754,0.772,0.743,0.743,0.705,0.549,0.583,0.74
+Pf3D7_10_v3-1414369-1414565,D1.1;M2.1;M2.2,PF3D7_1035700,DBLMSP,duffy binding-like merozoite surface protein,coding,5,0.778,0.754,0.772,0.743,0.743,0.705,0.549,0.583,0.74
 Pf3D7_10_v3-1414630-1414799,D1.1,PF3D7_1035700,DBLMSP,duffy binding-like merozoite surface protein,coding,3,0.395,0.297,0.347,0.335,0.266,0.414,0.431,0.320,
-Pf3D7_11_v3-0115945-0116151,D1.1;M2.1,PF3D7_1102400,PPCS,"phosphopantothenate--cysteine ligase, putative",coding,3,0.753,0.731,0.734,0.720,0.731,0.591,0.593,0.662,0.71
+Pf3D7_11_v3-0115945-0116151,D1.1;M2.1;M2.2,PF3D7_1102400,PPCS,"phosphopantothenate--cysteine ligase, putative",coding,3,0.753,0.731,0.734,0.720,0.731,0.591,0.593,0.662,0.71
 Pf3D7_11_v3-0119463-0119672,D1.1,PF3D7_1102500,GEXP02,gametocyte exported protein 2,coding,3,0.664,0.699,0.705,0.675,0.692,0.707,0.683,0.703,
 Pf3D7_11_v3-0408316-0408504,D1.1,PF3D7_1110200,PRPF6,"pre-mRNA-processing factor 6, putative",coding,2,0.419,0.482,0.474,0.460,0.489,0.269,0.023,0.357,
 Pf3D7_11_v3-0408572-0408747,D1.1,PF3D7_1110200,PRPF6,"pre-mRNA-processing factor 6, putative",coding,4,0.606,0.612,0.621,0.607,0.607,0.346,0.608,0.347,
@@ -115,11 +115,11 @@ Pf3D7_11_v3-1934989-1935203,D1.1,PF3D7_1148700,GEXP12,"Plasmodium exported prote
 Pf3D7_12_v3-0063113-0063281,D1.1,PF3D7_1200700,ACS7,acyl-CoA synthetase,coding,4,0.704,0.782,0.720,0.760,0.779,0.647,0.674,0.775,
 Pf3D7_12_v3-0233445-0233639,D1.1,PF3D7_1205400,,"kelch domain-containing protein, putative",coding,5,0.697,0.717,0.710,0.666,0.720,0.094,0.327,0.363,
 Pf3D7_12_v3-0529526-0529735,D1.1,PF3D7_1211900,ATP4,non-SERCA-type Ca2  -transporting P-ATPase,coding,4,0.717,0.688,0.709,0.694,0.674,0.181,0.283,0.419,
-Pf3D7_12_v3-0659902-0660096,D1.1;M1.1,PF3D7_1216600,CelTOS,cell traversal protein for ookinetes and sporozoites,coding,16,0.929,0.948,0.944,0.947,0.944,0.865,0.644,0.541,0.89
+Pf3D7_12_v3-0659902-0660096,D1.1;M1.1;M1.2,PF3D7_1216600,CelTOS,cell traversal protein for ookinetes and sporozoites,coding,16,0.929,0.948,0.944,0.947,0.944,0.865,0.644,0.541,0.89
 Pf3D7_12_v3-0684043-0684207,D1.1,PF3D7_1217300,EngA,GTP-binding protein EngA,coding,6,0.512,0.744,0.605,0.748,0.630,0.478,0.494,0.483,
 Pf3D7_12_v3-0857082-0857293,D1.1,PF3D7_1221400,IMC1h,"inner membrane complex protein 1h, putative",coding,1,0.537,0.502,0.536,0.533,0.470,0.504,0.321,0.565,
 Pf3D7_12_v3-1959668-1959858,D1.1,PF3D7_1247500,,"serine/threonine protein kinase, putative",coding,3,0.593,0.681,0.612,0.619,0.697,0.066,0.440,0.089,
-Pf3D7_13_v3-0146724-0146904,D1.1;M2.1,PF3D7_1302700,,"ATP-dependent RNA helicase DHR1, putative",coding,2,0.731,0.732,0.740,0.727,0.729,0.660,0.619,0.651,0.73
+Pf3D7_13_v3-0146724-0146904,D1.1;M2.1;M2.2,PF3D7_1302700,,"ATP-dependent RNA helicase DHR1, putative",coding,2,0.731,0.732,0.740,0.727,0.729,0.660,0.619,0.651,0.73
 Pf3D7_13_v3-0156486-0156652,D1.1,PF3D7_1302900,,"conserved protein, unknown function",coding,1,0.501,0.479,0.486,0.477,0.476,0.401,0.274,0.486,
 Pf3D7_13_v3-0156745-0156956,D1.1,PF3D7_1302900,,"conserved protein, unknown function",coding,4,0.612,0.640,0.634,0.622,0.643,0.676,0.247,0.605,
 Pf3D7_13_v3-0388170-0388378,D1.1,PF3D7_1308400,,"conserved Plasmodium protein, unknown function",coding,1,0.420,0.399,0.391,0.327,0.410,0.439,0.319,0.387,
@@ -134,8 +134,8 @@ Pf3D7_13_v3-1233117-1233299,D1.1,PF3D7_1329100,MyoF,"myosin F, putative",coding,
 Pf3D7_13_v3-1265526-1265694,D1.1,PF3D7_1329800,,"conserved Plasmodium protein, unknown function",coding,5,0.811,0.824,0.812,0.821,0.823,0.229,0.561,0.505,
 Pf3D7_13_v3-1350887-1351062,D1.1,PF3D7_1332900,cyto-IRS,"isoleucine--tRNA ligase, putative",coding,1,0.459,0.480,0.424,0.449,0.497,0.504,0.497,0.088,
 Pf3D7_13_v3-1406745-1406947,D1.1,PF3D7_1334500,MSRP6,MSP7-like protein,coding,2,0.449,0.540,0.509,0.525,0.528,0.410,0.635,0.491,
-Pf3D7_13_v3-1419395-1419601,D1.1;M1.1,PF3D7_1335100,MSP7,merozoite surface protein 7,coding,18,0.845,0.885,0.852,0.809,0.889,0.873,0.712,0.829,0.84
-Pf3D7_13_v3-1465638-1465870,D1.1;M1.1,PF3D7_1335900,TRAP,thrombospondin-related anonymous protein,coding,22,0.917,0.955,0.935,0.947,0.954,0.867,0.140,0.447,0.91
+Pf3D7_13_v3-1419395-1419601,D1.1;M1.1;M1.2,PF3D7_1335100,MSP7,merozoite surface protein 7,coding,18,0.845,0.885,0.852,0.809,0.889,0.873,0.712,0.829,0.84
+Pf3D7_13_v3-1465638-1465870,D1.1;M1.1;M1.2,PF3D7_1335900,TRAP,thrombospondin-related anonymous protein,coding,22,0.917,0.955,0.935,0.947,0.954,0.867,0.140,0.447,0.91
 Pf3D7_13_v3-1465925-1466124,D1.1,PF3D7_1335900,TRAP,thrombospondin-related anonymous protein,coding,10,0.861,0.877,0.896,0.824,0.845,0.453,0.057,0.011,
 Pf3D7_13_v3-1876421-1876636,D1.1,PF3D7_1346700,P48/45,6-cysteine protein P48/45,coding,5,0.674,0.723,0.712,0.651,0.638,0.363,0.428,0.161,
 Pf3D7_13_v3-2114271-2114454,D1.1,PF3D7_1352900,,"Plasmodium exported protein, unknown function",coding,6,0.740,0.739,0.780,0.768,0.701,0.558,0.436,0.396,
@@ -145,16 +145,16 @@ Pf3D7_14_v3-0106893-0107084,D1.1,PF3D7_1402900,,"conserved Plasmodium protein, u
 Pf3D7_14_v3-0120133-0120332,D1.1,PF3D7_1403200,,"EGF domain-containing protein, putative",coding,4,0.630,0.688,0.667,0.706,0.646,0.186,0.459,0.182,
 Pf3D7_14_v3-0137430-0137636,D1.1,PF3D7_1403800,MISFIT,"nuclear formin-like protein MISFIT, putative",coding,1,0.502,0.507,0.510,0.499,0.506,0.497,0.356,0.404,
 Pf3D7_14_v3-0279590-0279800,D1.1,PF3D7_1407700,,"conserved protein, unknown function",coding,4,0.660,0.486,0.647,0.599,0.296,0.186,0.568,0.113,
-Pf3D7_14_v3-0377797-0377992,D1.1;M2.1,PF3D7_1409700,,"conserved protein, unknown function",coding,4,0.761,0.785,0.778,0.800,0.786,0.410,0.619,0.504,0.76
+Pf3D7_14_v3-0377797-0377992,D1.1;M2.1;M2.2,PF3D7_1409700,,"conserved protein, unknown function",coding,4,0.761,0.785,0.778,0.800,0.786,0.410,0.619,0.504,0.76
 Pf3D7_14_v3-0407338-0407509,D1.1,PF3D7_1410300,,"WD repeat-containing protein, putative",coding,9,0.819,0.816,0.817,0.809,0.816,0.564,0.580,0.309,
 Pf3D7_14_v3-0421354-0421514,D1.1,PF3D7_1410400,RAP1,rhoptry-associated protein 1,coding,3,0.556,0.571,0.649,0.633,0.507,0.145,0.509,0.156,
-Pf3D7_14_v3-0771432-0771601,D1.1;M2.1,PF3D7_1418100,LISP1,"liver specific protein 1, putative",coding,7,0.789,0.776,0.794,0.698,0.755,0.089,0.427,0.233,0.76
+Pf3D7_14_v3-0771432-0771601,D1.1;M2.1;M2.2,PF3D7_1418100,LISP1,"liver specific protein 1, putative",coding,7,0.789,0.776,0.794,0.698,0.755,0.089,0.427,0.233,0.76
 Pf3D7_14_v3-0921208-0921399,D1.1,,,,between genes,3,0.799,0.782,0.800,0.800,0.769,0.765,0.717,0.633,
 Pf3D7_14_v3-1038326-1038505,D1.1,PF3D7_1426700,PEPC,phosphoenolpyruvate carboxylase,coding,3,0.682,0.613,0.670,0.678,0.495,0.169,0.395,0.263,
 Pf3D7_14_v3-1166134-1166338,D1.1,PF3D7_1429500,DPH2,"diphthamide biosynthesis protein 2, putative",coding,2,0.573,0.685,0.595,0.682,0.694,0.102,0.552,0.100,
 Pf3D7_14_v3-1392869-1393059,D1.1,PF3D7_1434500,,"dynein-related AAA-type ATPase, putative",coding,2,0.557,0.682,0.626,0.643,0.699,0.207,0.707,0.174,
 Pf3D7_14_v3-1992153-1992347,D1.1,PF3D7_1448500,,"conserved Plasmodium protein, unknown function",coding,3,0.638,0.534,0.612,0.530,0.495,0.035,0.508,0.448,
-Pf3D7_14_v3-2004394-2004574,D1.1;M2.1,PF3D7_1449000,GEST,"gamete egress and sporozoite traversal protein, putative",coding,8,0.775,0.798,0.777,0.692,0.780,0.571,0.714,0.416,0.71
+Pf3D7_14_v3-2004394-2004574,D1.1;M2.1;M2.2,PF3D7_1449000,GEST,"gamete egress and sporozoite traversal protein, putative",coding,8,0.775,0.798,0.777,0.692,0.780,0.571,0.714,0.416,0.71
 Pf3D7_14_v3-2020636-2020823,D1.1,PF3D7_1449400,MUS81,"crossover junction endonuclease MUS81, putative",coding,3,0.811,0.721,0.802,0.790,0.650,0.320,0.536,0.266,
 Pf3D7_14_v3-2260555-2260737,D1.1,PF3D7_1455300,,"conserved protein, unknown function",coding,2,0.723,0.694,0.721,0.696,0.678,0.091,0.621,0.017,
 Pf3D7_14_v3-2355645-2355820,D1.1,PF3D7_1457400,,"conserved Plasmodium protein, unknown function",coding,3,0.713,0.723,0.712,0.720,0.722,0.650,0.602,0.281,

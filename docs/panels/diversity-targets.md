@@ -14,7 +14,7 @@ Each line is one target. Darker lines vary more in Africa. Hover over a line for
 
 ## Genes and heterozygosity
 
-Expected heterozygosity is the chance that two parasites picked at random carry different alleles. The closer to 1, the more useful the target is for telling parasites apart. Select a column heading to sort.
+Expected heterozygosity is the chance that two parasites picked at random carry different alleles. The closer to 1, the more useful the target is for telling parasites apart. Select a column heading to sort. Pools with an asterisk are [under validation](pools-and-targets.md#pfphast-version-2-under-validation).
 
 <div id="diversity-table" class="dv" markdown>
 

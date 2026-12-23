@@ -49,7 +49,7 @@
       COLUMNS.forEach(([k]) => {
         const td = tr.insertCell();
         td.className = `pt-${k}`;
-        td.textContent = (k === "poolList" ? r.poolList.join(", ") : r[k]) || "–";
+        td.textContent = (k === "poolList" ? r.poolList.map((p) => (IN_VALIDATION.includes(p) ? p + "*" : p)).join(", ") : r[k]) || "–";
       });
       return tr;
     }));

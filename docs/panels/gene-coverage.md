@@ -4,7 +4,9 @@ description: To-scale maps of what each MAD4HatTeR and PfPHAST amplicon covers i
 
 # Gene coverage
 
-Which part of each gene the amplicons of each released pool cover, drawn to scale on 3D7 coordinates. MAD4HatTeR pools are blue and PfPHAST pools are green. New to the pool names? See [how they work](pools-and-targets.md#how-pool-names-work).
+Which part of each gene the amplicons of each pool cover, drawn to scale on 3D7 coordinates. MAD4HatTeR pools are blue and PfPHAST pools are green. New to the pool names? See [how they work](pools-and-targets.md#how-pool-names-work).
+
+M1.2 and M2.2, in paler green, are [under validation](pools-and-targets.md#pfphast-version-2-under-validation) and not ready to use yet. Tables mark them with an asterisk.
 
 Diversity targets fall in other genes, which are listed in [Diversity targets](diversity-targets.md).
 

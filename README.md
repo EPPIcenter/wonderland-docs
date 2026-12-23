@@ -73,11 +73,12 @@ A ChattyBox widget is embedded via `overrides/main.html` so visitors can ask que
 
 ### Updating Pools and Targets
 
-The site is the master copy of the released pools.
+The site is the master copy of the released pools. It also shows M1.2 and M2.2, which are under validation.
 
 1. **Edit `docs/assets/pools/targets.csv`**, with one row per target. The target table and the gene coverage maps both read it.
 2. **Update the tables** in `docs/panels/pools-and-targets.md` (pool list, recommended combinations and codons of interest).
 3. **Add a new pool name**, if there is one, to `POOLS` in `docs/assets/pools/targets.js` and `docs/assets/gene-coverage/coverage.js`. In `coverage.js`, also check `PAIRS` and its table headings.
+   For a pool that isn't released yet, also add it to `IN_VALIDATION` in `docs/assets/pools/load.js`, which marks it as under validation. Take it out when the pool is released, and update the recommended combinations.
 4. **Describe the change** in `docs/panels/release-notes.md`.
 
 The BED files on the Downloads page are written from `targets.csv` each time the site is built (`hooks/bed_files.py`). If the target counts or recommended combinations change, update the tables in `docs/panels/downloads.md` and `COMBINATIONS` in the hook.

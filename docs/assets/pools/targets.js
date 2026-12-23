@@ -4,11 +4,12 @@
   const rows = await loadTargets(); // if this fails, the link to the file stays
   rows.forEach((r) => (r.text = Object.values(r).join(" ").toLowerCase()));
 
-  const POOLS = ["D1.1", "R1.1", "R1.2", "R2.1", "M1.1", "M2.1", "M1.addon"];
+  const POOLS = ["D1.1", "R1.1", "R1.2", "R2.1", "M1.1", "M2.1", "M1.addon", ...IN_VALIDATION];
   const CATEGORIES = [...new Set(rows.map((r) => r.category))].sort();
   const COLUMNS = [["target", "Target"], ["pools", "Pools"], ["category", "Category"], ["gene", "Gene"], ["reason", "Codons of interest or reason"], ["codons_covered", "Codons covered"]];
   const DETAILS = [["insert_start", "Insert start"], ["insert_end", "Insert end"], ["amplicon_start", "Amplicon start"], ["amplicon_end", "Amplicon end"], ["insert_length", "Insert length"], ["amplicon_length", "Amplicon length"], ["fwd_primer", "Forward primer"], ["rev_primer", "Reverse primer"], ["gene_id", "Gene ID"], ["old_name", "Old name"]];
-  const options = (list) => list.map((x) => `<option>${x}</option>`).join("");
+  const options = (list) => list.map((x) => `<option value="${x}">${x}${IN_VALIDATION.includes(x) ? " (under validation)" : ""}</option>`).join("");
+  const mark = (p) => (IN_VALIDATION.includes(p) ? p + "*" : p);
 
   root.innerHTML = `<div class="pt-controls">
     <label>Search<input id="pt-search" type="search" placeholder="Target, gene, codon or primer"></label>
@@ -17,7 +18,8 @@
     <label class="pt-check"><input id="pt-details" type="checkbox"> Show primers and coordinates</label>
   </div>
   <p id="pt-count" role="status"></p>
-  <div class="pt-scroll" tabindex="0" role="region" aria-label="Targets"><table class="pt-table"><thead></thead><tbody></tbody></table></div>`;
+  <div class="pt-scroll" tabindex="0" role="region" aria-label="Targets"><table class="pt-table"><thead></thead><tbody></tbody></table></div>
+  <p>An asterisk after a pool name means it is under validation and not released yet.</p>`;
   const el = (id) => document.getElementById(id);
   const table = root.querySelector("table");
 
@@ -33,7 +35,7 @@
       columns.forEach(([key]) => {
         const td = tr.insertCell();
         td.className = `pt-${key}`;
-        td.textContent = (key === "pools" ? r.poolList.join(", ") : r[key]) || "–";
+        td.textContent = (key === "pools" ? r.poolList.map(mark).join(", ") : r[key]) || "–";
       });
       return tr;
     }));

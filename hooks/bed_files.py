@@ -6,6 +6,7 @@ COMBINATIONS = {
     "MAD4HatTeR_D1.1_R1.2_R2.1": ["D1.1", "R1.2", "R2.1"],
     "PfPHAST_M1.1_M2.1": ["M1.1", "M2.1"],
     "PfPHAST_M1.1_M2.1_M1.addon": ["M1.1", "M2.1", "M1.addon"],
+    "PfPHAST_v2_under_validation_M1.2_M2.2": ["M1.2", "M2.2"],
 }
 
 

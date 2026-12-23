@@ -40,6 +40,7 @@ The target counts, sample numbers and costs come from the [PfPHAST preprint](htt
 
 ## Good to know
 
+- **A new version of PfPHAST is coming.** It adds more crt, k13, mdr1 and px1 codons, and is [under validation](pools-and-targets.md#pfphast-version-2-under-validation). This page describes the current version.
 - **You can run part of MAD4HatTeR.** Use D1 alone if you only need diversity. If you can only run one reaction, use D1 + R1.
 - **Low-density samples are harder.** The preprint didn't test PfPHAST below 100 parasites/µL. In both panels, alleles below 10% of a sample are easier to miss at 100 parasites/µL.
 - **Copy number and deletions** with PfPHAST are still being evaluated. MAD4HatTeR was [tested for both](https://doi.org/10.1038/s41598-025-94716-5).

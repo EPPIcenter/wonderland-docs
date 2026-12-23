@@ -15,4 +15,6 @@ window.loadCsv = (() => {
     });
   };
 })();
+// Pools that are designed but not released yet. The table and the maps mark them.
+window.IN_VALIDATION = ["M1.2", "M2.2"];
 window.loadTargets = () => loadCsv("targets.csv");

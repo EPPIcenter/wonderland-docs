@@ -1,5 +1,5 @@
 ---
-description: The targets, primers and resistance codons in each released MAD4HatTeR and PfPHAST primer pool.
+description: The targets, primers and resistance codons in each MAD4HatTeR and PfPHAST primer pool.
 ---
 
 # Pools and targets
@@ -12,7 +12,7 @@ description: The targets, primers and resistance codons in each released MAD4Hat
   <div class="pool-name__part"><b>.2</b><strong>Version</strong><span>Higher is newer.<br>R1.2 replaces R1.1</span></div>
 </div>
 
-So **R1**.2 is the second version of the resistance pool for reaction 1. A name with no version, such as **R1**, means the latest one.
+So **R1**.2 is the second version of the resistance pool for reaction 1. A name with no version, such as **R1**, means the latest released one.
 
 ??? question "What are v4.1A, v4.1B, v4.2 and v5.5?"
     Those are the legacy names of the same pools, from before we renamed them in January 2025. The primers didn't change. You may still see the old names in papers, on tubes and in older pipeline runs.
@@ -28,7 +28,7 @@ So **R1**.2 is the second version of the resistance pool for reaction 1. A name 
 
 ## Recommended combinations
 
-Use the latest version of each pool.
+Use the latest released version of each pool.
 
 | Panel | Reaction 1 | Reaction 2 |
 |:--|:--|:--|
@@ -37,7 +37,9 @@ Use the latest version of each pool.
 
 For PfPHAST, adding M1.addon to M1.1 is recommended for more sensitive detection of species other than *P. falciparum*.
 
-To buy them, see [Ordering](../wet-lab/ordering.md).
+**M1**.2 and **M2**.2 are coming, but they are still [under validation](#pfphast-version-2-under-validation).
+
+To buy the released pools, see [Ordering](../wet-lab/ordering.md).
 
 To see what the amplicons cover in each gene, go to [Gene coverage](gene-coverage.md). For what changed in each version, see the [Release notes](release-notes.md).
 
@@ -52,6 +54,41 @@ To see what the amplicons cover in each gene, go to [Gene coverage](gene-coverag
 | **M1**.1 | 41 | Drug and diagnostic resistance, *Plasmodium* spp. identification, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification | – | M2.1, D/R pools |
 | **M2**.1 | 15 | Drug resistance, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification. Complements M1.1 for missing codons | – | M1.1, D/R pools |
 | **M1**.addon | 4 | *P. vivax*, *P. malariae*, *P. ovale* and *P. knowlesi* mitochondrial cytb targets for increased sensitivity in non-Pf detection (recommended to add to M1.1) | – | – |
+
+## PfPHAST version 2 (under validation)
+
+!!! warning "Not ready to use yet"
+    **M1**.2 and **M2**.2 are the next version of PfPHAST. The primers are designed, but the pools still have to be validated in the lab. Targets may still change. Until they are released, use **M1**.1 and **M2**.1.
+
+The main reason for the new version is to cover more of the resistance markers in the WHO [compendium](https://www.who.int/tools/compendium-of-molecular-markers-for-antimalarial-drug-resistance).
+
+| Pool | Targets | Replaces |
+|:--|:--|:--|
+| **M1**.2 | 50 | **M1**.1 (41 targets) |
+| **M2**.2 | 21 | **M2**.1 (15 targets) |
+
+**New codons compared with M1.1 and M2.1**
+
+| Gene | M1<span class="v">.2</span> | M2<span class="v">.2</span> |
+|:--|:--|:--|
+| crt | 160, 326, 367, 371 | 144, 145, 218, 220, 271, 343, 350, 352, 353, 356 |
+| k13 | – | 252, 413, 724 |
+| mdr1 | 1034, 1042 | – |
+| px1 | 1222, 1701, 1705 | – |
+
+- **Removed:** one coronin target, `Pf3D7_12_v3-2092682-2092852`. M1.2 still covers codons 50, 100 and 107.
+- **Not changed:** the 20 diversity targets, csp, hrp2 and hrp3, and the species targets. M1.addon also stays the same.
+- **As with version 1,** M1 and M2 go in separate reactions.
+
+??? note "Extra primers for two crt targets"
+    These two targets have a second forward primer, for parasites with a SNP where the first one binds. The reverse primer is the same.
+
+    | Target | SNP | Second forward primer |
+    |:--|:--|:--|
+    | `Pf3D7_07_v3-0404036-0404273` (M1.2) | Pf3D7_07_v3:404018 C/A | `CTTCATAGGTATTACAAGAACTACTGGA` |
+    | `Pf3D7_07_v3-0405549-0405743` (M2.2) | Pf3D7_07_v3:405527 G/T | `TCATTTTCTATTCTTTTTATAGATTATCGACAA` |
+
+To see the primers, choose M1.2 or M2.2 in [All targets](#all-targets), or get the [BED files](downloads.md#pfphast-version-2-under-validation). The maps in [Gene coverage](gene-coverage.md) show them too.
 
 ## Codons of interest by gene
 
