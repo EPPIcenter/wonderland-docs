@@ -75,6 +75,11 @@ nav:
     - CNV: cnv.md
     - Population-level drug resistance: drugres.md
     - Tutorials: analysis/tutorials.md
+  - Nanopore:
+    - nanopore/index.md
+    - Panels: nanopore/panels.md
+    - Wet lab: nanopore/wet-lab.md
+    - Bioinformatics: nanopore/bioinformatics.md
   - MAD4HatTeR in use: in-use.md
   - Blog:
     - blog/index.md

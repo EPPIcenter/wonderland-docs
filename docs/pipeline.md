@@ -12,6 +12,8 @@ Welcome to the MAD4HATTER pipeline!
 
 Mad4hatter is a bioinformatics pipeline designed to analyse Plasmodium Illumina Amplicon sequencing data. It processes raw FASTQ files and produces an allele table, core QC metrics, and drug-resistance information. It was originally developed for the MAD4HatTeR panel but has since been adapted to support additional panels. While the pipeline can be run on any panel, it was optimised using MAD4HatTeR data; panels with substantially different properties, such as very short amplicon targets, may require additional tuning to achieve optimal performance. Several commonly used panels are preconfigured for convenience, and new panels can be easily added through simple configuration.
 
+For Nanopore data, see the [Nanopore section](nanopore/index.md).
+
 The pipeline can be run using **Nextflow** (command-line interface) or **Terra** (cloud-based platform with a graphical interface).
 
 **Choose Your Platform**

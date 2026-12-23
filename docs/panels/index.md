@@ -2,6 +2,8 @@
 
 MAD4HatTeR and PfPHAST are two sets of primer pools for sequencing *Plasmodium*. They share the same lab workflow and the same pipeline.
 
+Using Nanopore? See the [Nanopore section](../nanopore/index.md). The pages here are for Illumina.
+
 - [Choosing a panel](choosing-a-panel.md): which one fits your question
 - [Pools and targets](pools-and-targets.md): how pool names work, which pools to combine, and what is in each one
 - [Gene coverage](gene-coverage.md): what the amplicons cover in each resistance, immune and diagnostic gene
