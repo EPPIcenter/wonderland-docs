@@ -351,29 +351,37 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* Gene schemes (panel-design/gene-schemes.md) */
-.gene-schemes {
+/* Gene coverage (panel-design/gene-coverage.md) */
+.gene-coverage {
   --gs-ink: #10223a;
   --gs-mute: #5a6b80;
   --gs-line: #d9e3ee;
   --gs-exon: #c3d0de;
+  --gs-on-panel: #ffffff;
+  --gs-mad4hatter: #1f5fa8;
   --gs-r1: #4fb3e8;
-  --gs-m1: #1f5fa8;
-  --gs-r2: #2f9a72;
+  --gs-r2: #1f5fa8;
+  --gs-pfphast: #17664a;
+  --gs-m1: #3fb488;
   --gs-m2: #17664a;
+  --gs-vaccine: #8a5a00;
   --gs-orange: #d95a00;
   --gs-violet: #a03a78;
 }
 
-[data-md-color-scheme="slate"] .gene-schemes {
+[data-md-color-scheme="slate"] .gene-coverage {
   --gs-ink: #e8f0f8;
   --gs-mute: #9fb2c6;
   --gs-line: #3a4a60;
   --gs-exon: #4a617b;
+  --gs-on-panel: #10223a;
+  --gs-mad4hatter: #7fb4ee;
   --gs-r1: #3f9fd6;
-  --gs-m1: #7fb4ee;
-  --gs-r2: #46b98d;
-  --gs-m2: #8fd9b9;
+  --gs-r2: #a9cdf7;
+  --gs-pfphast: #6fd0a8;
+  --gs-m1: #35a87c;
+  --gs-m2: #a5e6cb;
+  --gs-vaccine: #e6b450;
   --gs-orange: #ff8a3a;
   --gs-violet: #e58abf;
 }
@@ -435,8 +443,8 @@
 }
 
 /* Keep the heading visible below the tall page header when jumping to a gene */
-.md-typeset .gene-schemes h2,
-.md-typeset .gene-schemes h3 {
+.md-typeset .gene-coverage h2,
+.md-typeset .gene-coverage h3 {
   scroll-margin-top: 8rem;
 }
 
@@ -518,4 +526,30 @@
 .pt-table .pt-fwd_primer,
 .pt-table .pt-rev_primer {
   font-family: var(--md-code-font-family);
+}
+
+/* How pool names work (panel-design/pools-and-targets.md) */
+.pool-name {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 34rem;
+  margin: 1rem 0;
+}
+
+.pool-name__part {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.6rem;
+  border-top: 4px solid var(--eppicenter-blue);
+  font-size: 0.7rem;
+}
+
+.pool-name__part b {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.pool-name__part strong {
+  font-size: 0.8rem;
 }

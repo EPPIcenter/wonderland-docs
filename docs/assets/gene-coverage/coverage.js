@@ -1,17 +1,16 @@
-// Draws the schemes on panel-design/gene-schemes.md from data.json.
+// Draws the maps on panel-design/gene-coverage.md. Amplicons come from pools/targets.csv, gene models and markers from genes.json.
 (async () => {
   const src = document.currentScript.src;
-  const D = await (await fetch(new URL("data.json", src))).json();
+  const [targets, D] = await Promise.all([loadTargets(), fetch(new URL("genes.json", src)).then((r) => r.json())]);
 
+  const PANELS = [
+    ["MAD4HatTeR", { R1: "reaction 1", R2: "reaction 2" }],
+    ["PfPHAST", { M1: "reaction 1", M2: "reaction 2" }],
+  ];
+  const REACTIONS = PANELS.flatMap((p) => Object.keys(p[1]));
   const POOLS = ["R1.1", "R1.2", "R2.1", "M1.1", "M2.1"];
-  const REACTIONS = {
-    R1: "MAD4HatTeR reaction 1",
-    R2: "MAD4HatTeR reaction 2",
-    M1: "PfPHAST reaction 1",
-    M2: "PfPHAST reaction 2",
-  };
   const PAIRS = [["R1.2", "R2.1"], ["M1.1", "M2.1"]];
-  const CLASS = { v: "validated", c: "candidate", o: "potential" };
+  const CLASS = { v: "WHO validated", c: "WHO candidate", o: "WHO potential", r: "codon of interest" };
   const LEFT = 104, RIGHT = 16, MIN_WIDTH = 900;
 
   const rx = (pool) => pool.slice(0, 2);
@@ -23,6 +22,26 @@
   const text = (x, y, s, attrs = "") => `<text x="${x}" y="${y}" font-size="11" fill="var(--gs-mute)" ${attrs}>${s}</text>`;
   const halo = 'stroke="var(--md-default-bg-color)" stroke-width="4" paint-order="stroke"';
   const strong = 'style="font-weight:600;fill:var(--gs-ink)"';
+
+  // Amplicons in the released resistance and PfPHAST pools, with 1-based ends
+  const amplicons = targets.filter((t) => t.poolList.some((p) => POOLS.includes(p))).map((t) => ({
+    n: t.target, ch: t.chromosome, p: POOLS.filter((p) => t.poolList.includes(p)), f: t.fwd_primer, r: t.rev_primer,
+    lo: +t.amplicon_start + 1, hi: +t.amplicon_end, il: +t.insert_start + 1, ih: +t.insert_end, gene: t.gene, reason: t.reason,
+  }));
+
+  // Whole codons between the primers, leaving out one base next to each
+  function codons(d, a) {
+    const pos = d.E.flatMap(([x, y]) => Array.from({ length: y - x + 1 }, (_, i) => x + i)).sort((x, y) => (d.st === "-" ? y - x : x - y));
+    const full = [];
+    for (let c = 1; c <= d.L; c++) if (pos.slice(3 * c - 3, 3 * c).every((x) => a.il < x && x < a.ih)) full.push(c);
+    return full.length ? [full[0], full[full.length - 1]] : null;
+  }
+  for (const d of Object.values(D.genes))
+    d.A = amplicons.filter((a) => a.ch === d.ch).map((a) => ({ ...a, c: codons(d, a) })).filter((a) => a.c);
+  for (const d of Object.values(D.regions)) {
+    const [, lo, hi] = d.windows[0];
+    d.A = amplicons.filter((a) => a.ch === d.ch && a.hi > lo && a.lo < hi);
+  }
 
   // Place labelled bars in lanes so that they don't overlap
   function lanes(items) {
@@ -36,25 +55,32 @@
     return Math.max(1, end.length) * 32 + 8;
   }
 
-  // Coloured block per reaction, one row per pool. Returns the rows and the bottom edge.
+  // One block per panel, split by reaction, with one row per pool. Returns the rows and the bottom edge.
   function layout(top, W, amps, place) {
     let y = top, svg = "";
     const rows = [];
-    for (const r of Object.keys(REACTIONS)) {
-      const pools = POOLS.filter((p) => rx(p) === r);
-      const any = pools.some((p) => inPool(amps, p).length);
-      const y0 = y;
-      y += 22;
-      if (any) for (const pool of pools) {
-        const items = inPool(amps, pool).map((a) => place(a));
-        const row = { pool, items, y };
-        y += lanes(items);
-        rows.push(row);
+    PANELS.forEach(([panel, reactions], i) => {
+      if (i) y += 22;
+      const y0 = y, main = color(Object.keys(reactions)[0]);
+      svg += `<rect x="0" y="${y}" width="${W}" height="24" rx="4" fill="var(--gs-${panel.toLowerCase()})"/>`
+        + `<text x="14" y="${y + 17}" font-size="14" font-weight="700" fill="var(--gs-on-panel)">${panel}</text>`;
+      y += 30;
+      for (const [r, label] of Object.entries(reactions)) {
+        const pools = POOLS.filter((p) => rx(p) === r);
+        const any = pools.some((p) => inPool(amps, p).length);
+        const y1 = y;
+        y += 22;
+        if (any) for (const pool of pools) {
+          const items = inPool(amps, pool).map((a) => place(a));
+          rows.push({ pool, items, y });
+          y += lanes(items);
+        }
+        svg += `<rect x="0" y="${y1}" width="${W}" height="${y - y1}" rx="4" fill="${main}" fill-opacity=".1"/><rect x="0" y="${y1}" width="5" height="${y - y1}" fill="${color(r)}"/>`
+          + text(14, y1 + 16, r, strong) + text(40, y1 + 16, label + (any ? "" : ": no amplicon here"));
+        y += 5;
       }
-      svg += `<rect x="0" y="${y0}" width="${W}" height="${y - y0}" rx="4" fill="${color(r)}" fill-opacity=".1"/><rect x="0" y="${y0}" width="5" height="${y - y0}" fill="${color(r)}"/>`
-        + text(14, y0 + 16, r, strong) + text(40, y0 + 16, REACTIONS[r] + (any ? "" : ": no amplicon here"));
-      y += any ? 10 : 3;
-    }
+      svg += `<rect x=".75" y="${y0 + 0.75}" width="${W - 1.5}" height="${y - y0 - 3}" rx="5" fill="none" stroke="var(--gs-${panel.toLowerCase()})" stroke-width="1.5"/>`;
+    });
     rows.forEach((r) => {
       svg += `<line x1="14" x2="${W - RIGHT}" y1="${r.y}" y2="${r.y}" stroke="var(--gs-line)"/>` + text(14, r.y + 17, r.pool, strong);
       if (!r.items.length) svg += text(LEFT + 8, r.y + 17, "no amplicon");
@@ -89,6 +115,7 @@
     v: 'stroke="var(--gs-orange)" stroke-width="1.6"',
     c: 'stroke="var(--gs-orange)" stroke-width="1.3" stroke-dasharray="4 3"',
     o: 'stroke="var(--gs-violet)" stroke-width="1.2"',
+    r: 'stroke="var(--gs-mute)" stroke-width="1.3" stroke-dasharray="1.5 3"',
   })[k];
 
   function drawGene(svg, name, d) {
@@ -108,7 +135,7 @@
       }
       ms.forEach((m) => (m.t = Math.min(W - 8, Math.max(LEFT, m.t))));
     }
-    const labelY = 66, geneY = ms.length ? 96 : 14, top = geneY + 52;
+    const labelY = 66, geneY = (ms.length ? 96 : 14) + (d.spans ? 24 : 0), top = geneY + 52;
     const label = (a) => `${a.c[0]}–${a.c[1]}`;
     const L = layout(top, W, d.A, (a) => {
       const w = Math.max(label(a).length * 6.1, Math.abs(X(a.hi) - X(a.lo))) / 2 + 4;
@@ -132,6 +159,12 @@
       const b = box(p, q, "var(--gs-exon)", `${n}, codons ${c0}–${c1}`);
       s += b.svg + text(b.x, geneY + 13, n + (b.w > 110 ? ` ${c0}–${c1}` : ""), `text-anchor="middle" ${strong}`);
     });
+    (d.spans || []).forEach(([n, p, q, c0, c1]) => {
+      const x = Math.min(X(p), X(q)), w = Math.abs(X(p) - X(q));
+      s += `<rect x="${x}" y="${geneY}" width="${w}" height="${L.bottom - geneY}" fill="var(--gs-vaccine)" fill-opacity=".12"/>`
+        + `<rect x="${x}" y="${geneY - 22}" width="${w}" height="18" rx="2" fill="var(--gs-vaccine)"/>`
+        + `<text x="${x + w / 2}" y="${geneY - 9}" font-size="11" font-weight="600" text-anchor="middle" fill="var(--gs-on-panel)">${n}, codons ${c0}–${c1}</text>`;
+    });
     s += text(4, geneY + 33, "codon");
     let last = -99;
     d.T.forEach(([c, p]) => {
@@ -147,14 +180,14 @@
     }));
     ms.forEach((m) => {
       s += `<path d="M${m.t} ${labelY + 4} L${m.x} ${geneY - 2} M${m.x} ${top - 6} V${L.bottom}" fill="none" ${stroke(m.k)}><title>${m.l}, ${CLASS[m.k]}${m.n ? ", " + m.n : ""}</title></path>`
-        + `<text transform="translate(${m.t + 4} ${labelY}) rotate(-90)" font-size="12" font-weight="600" fill="var(--gs-${m.k === "o" ? "violet" : "orange"})">${m.l}</text>`;
+        + `<text transform="translate(${m.t + 4} ${labelY}) rotate(-90)" font-size="12" font-weight="600" fill="var(--gs-${{ o: "violet", r: "mute" }[m.k] || "orange"})">${m.l}</text>`;
     });
     L.rows.forEach((r) => r.items.forEach(({ a, lane, x }) => (s += text(x, r.y + 28 + lane * 32, label(a), `text-anchor="middle" style="fill:var(--gs-ink)" ${halo}`))));
     finish(svg, W, L.bottom, s);
   }
 
   function drawRegion(svg, name, d, k) {
-    const [lo, hi] = d.regions[k], W = Math.max(svg.clientWidth, MIN_WIDTH);
+    const [, lo, hi] = d.windows[k], W = Math.max(svg.clientWidth, MIN_WIDTH);
     const X = (p) => LEFT + (Math.min(hi, Math.max(lo, p)) - lo) / (hi - lo) * (W - LEFT - RIGHT);
     const Xgrid = (p) => LEFT + (p - lo) / (hi - lo) * (W - LEFT - RIGHT);
     const amps = d.A.filter((a) => a.hi > lo && a.lo < hi);
@@ -178,30 +211,30 @@
     d.bands.filter((b) => b[2] > lo && b[1] < hi).forEach(([n, p, q, count]) => {
       const right = X(p) > W * 0.75;
       s += `<rect x="${X(p)}" y="${geneY - 26}" width="${Math.max(3, X(q) - X(p))}" height="${L.bottom - geneY + 26}" fill="var(--gs-violet)" fill-opacity=".25"/>`
-        + text(X(p) - (right ? 6 : 0), geneY - 32, `${n} (${count} samples)`, `text-anchor="${right ? "end" : "start"}" style="font-weight:600;fill:var(--gs-violet)"`);
+        + text(X(p) - (right ? 6 : 0), geneY - 32, n + (count ? ` (${count})` : ""), `text-anchor="${right ? "end" : "start"}" style="font-weight:600;fill:var(--gs-violet)"`);
     });
     s += text(4, geneY + 13, "genes", strong) + `<line x1="${LEFT}" x2="${W - RIGHT}" y1="${geneY + 9}" y2="${geneY + 9}" stroke="var(--gs-mute)"/>`;
     genes.forEach(({ q: [n, p, q, strand, exons] }) => {
-      const me = n === name;
+      const me = d.own.includes(n);
       s += `<g><title>${n} ${p}–${q}, ${strand === "+" ? "plus" : "minus"} strand</title><rect x="${X(p)}" y="${geneY + 4}" width="${X(q) - X(p)}" height="10" rx="2" fill="${me ? "var(--gs-mute)" : "var(--gs-line)"}" stroke="var(--gs-mute)" stroke-width=".6"/>`
         + exons.filter((e) => e[1] > lo && e[0] < hi).map((e) => `<rect x="${X(e[0])}" y="${geneY}" width="${Math.max(1.5, X(e[1]) - X(e[0]))}" height="18" rx="2" fill="${me ? "var(--gs-ink)" : "var(--gs-mute)"}"/>`).join("") + "</g>";
     });
-    L.rows.forEach((r) => r.items.forEach(({ a, lane }) => (s += bar(a, r.pool, r.y + 5 + lane * 32, X, `${a.n}\n${r.pool}\n${a.loc}`))));
+    L.rows.forEach((r) => r.items.forEach(({ a, lane }) => (s += bar(a, r.pool, r.y + 5 + lane * 32, X, `${a.n}\n${r.pool}\n${a.reason}`))));
     const heal = d.heal.filter((b) => b > lo && b < hi);
     heal.forEach((b) => (s += `<path d="M${X(b)} ${geneY - 14} V${L.bottom}" stroke="var(--gs-orange)" stroke-width="1.4"><title>telomere healing breakpoint ${b}</title></path>`));
-    if (heal.length && (k || name === "hrp2")) s += text(X(heal[0]) - 6, geneY - 8, `${heal.length} breakpoints`, 'text-anchor="end" style="font-weight:600;fill:var(--gs-orange)"');
-    genes.forEach(({ q, x, n }) => (s += text(x, geneY + 32 + n * 13, `${q[0]} ${q[3] === "+" ? "→" : "←"}`, `text-anchor="middle" ${q[0] === name ? strong : ""} ${halo}`)));
+    if (heal.length && (k || !d.bands.length)) s += text(X(heal[0]) - 6, geneY - 8, `${heal.length} breakpoints`, 'text-anchor="end" style="font-weight:600;fill:var(--gs-orange)"');
+    genes.forEach(({ q, x, n }) => (s += text(x, geneY + 32 + n * 13, `${q[0]} ${q[3] === "+" ? "→" : "←"}`, `text-anchor="middle" ${d.own.includes(q[0]) ? strong : ""} ${halo}`)));
     L.rows.forEach((r) => r.items.forEach(({ a, lane, x }) => (s += text(x, r.y + 28 + lane * 32, start(a), `text-anchor="middle" style="fill:var(--gs-ink)" ${halo}`))));
     finish(svg, W, L.bottom, s);
   }
 
-  function legend(amps, markers, hrp) {
-    const it = Object.keys(REACTIONS).filter((r) => amps.some((a) => a.p.some((p) => rx(p) === r))).map((r) => `<i style="background:${color(r)}"></i>${r} amplicon`);
+  function legend(d) {
+    const it = REACTIONS.filter((r) => d.A.some((a) => a.p.some((p) => rx(p) === r))).map((r) => `<i style="background:${color(r)}"></i>${r} amplicon`);
     it.push('<i style="background:var(--gs-mute);height:5px"></i>primer');
-    const line = { v: "2px solid var(--gs-orange)", c: "2px dashed var(--gs-orange)", o: "2px solid var(--gs-violet)" };
-    for (const k of "vco") if (markers.some((m) => m.k === k)) it.push(`<u style="border-left:${line[k]}"></u>WHO ${CLASS[k]}`);
-    if (hrp) it.push(`<u style="border-left:${line.v}"></u>deletion breakpoint healed by a telomere (Pf8)`);
-    if (hrp && hrp.bands.length) it.push('<i style="background:var(--gs-violet);opacity:.35"></i>recombination with chr11 or chr5 (Pf8)');
+    const line = { v: "2px solid var(--gs-orange)", c: "2px dashed var(--gs-orange)", o: "2px solid var(--gs-violet)", r: "2px dotted var(--gs-mute)" };
+    for (const k of "vcor") if ((d.M || []).some((m) => m.k === k)) it.push(`<u style="border-left:${line[k]}"></u>${CLASS[k]}`);
+    if (d.heal?.length) it.push(`<u style="border-left:${line.v}"></u>deletion breakpoint healed by a telomere (Pf8)`);
+    if (d.bands?.length) it.push(`<i style="background:var(--gs-violet);opacity:.35"></i>${d.heal.length ? "recombination with chr11 or chr5 (Pf8)" : "region usually duplicated"}`);
     return `<div class="gs-key">${it.map((x) => `<span>${x}</span>`).join("")}</div>`;
   }
 
@@ -219,34 +252,41 @@
   document.querySelectorAll(".gs-gene").forEach((el) => {
     const g = el.dataset.gene, d = D.genes[g];
     const yes = (p, m) => (inPool(d.A, p).some((a) => reads(a, m)) ? "yes" : "–");
-    el.innerHTML = legend(d.A, d.M) + svgBox(`${g} gene with exons, marker codons and the amplicons of each pool`)
-      + (d.M.length ? details(`${g} markers read by each pool`, table(["Marker", "WHO class", ...POOLS], d.M.map((m) => [`<b>${m.l}</b>`, CLASS[m.k] + (m.n ? `<br><small>${m.n}</small>` : ""), ...POOLS.map((p) => yes(p, m))]))) : "")
+    el.innerHTML = legend(d) + svgBox(`${g} gene with exons, marker codons and the amplicons of each pool`)
+      + (d.M.length ? details(`${g} markers read by each pool`, table(["Marker", "Class", ...POOLS], d.M.map((m) => [`<b>${m.l}</b>`, CLASS[m.k] + (m.n ? `<br><small>${m.n}</small>` : ""), ...POOLS.map((p) => yes(p, m))]))) : "")
       + details(`${g} amplicons and primers`, table(["Amplicon", "Codons", ...PRIMER_HEAD], d.A.map((a) => [a.n, `${a.c[0]}–${a.c[1]}`, ...primers(a)])), "gs-wide");
     const svg = el.querySelector("svg");
     draw(svg, () => drawGene(svg, g, d));
   });
 
-  document.querySelectorAll(".gs-hrp").forEach((el) => {
-    const g = el.dataset.gene, d = D.hrp[g];
-    const lost = (a) => [...d.bands.filter((b, i) => a.ev[i]).map((b) => b[0]), ...(a.heal ? [`${a.heal} of ${d.heal.length} healed breakpoints`] : [])].join(", ") || "none (stays as control)";
-    el.innerHTML = legend(d.A, [], d) + `<p><strong>Region</strong></p>` + svgBox(`${g} region with neighbouring genes, breakpoints and amplicons`)
-      + `<p><strong>Close-up</strong></p>` + svgBox(`${g} close-up with exons, breakpoints and amplicons`)
-      + details(`${g} amplicons and primers`, table(["Amplicon", "Where", "Lost in Pf8 deletions", ...PRIMER_HEAD], d.A.map((a) => [a.n, a.loc, lost(a), ...primers(a)])), "gs-wide");
+  document.querySelectorAll(".gs-region").forEach((el) => {
+    const g = el.dataset.region, d = D.regions[g];
+    const hit = (a) => d.bands.filter((b) => (d.heal.length ? a.il > b[1] : a.il <= b[2] && a.ih >= b[1])).map((b) => b[0]);
+    // The telomere is to the right, so a breakpoint removes every amplicon after it
+    const lost = (a) => {
+      const healed = d.heal.filter((b) => b < a.il).length;
+      return [...hit(a), ...(healed ? [`${healed} of ${d.heal.length} healed breakpoints`] : [])].join(", ") || "none (stays as control)";
+    };
+    const [head, value] = d.heal.length ? ["Lost in Pf8 deletions", lost] : ["In the duplicated region", (a) => (hit(a).length ? "yes" : "no")];
+    el.innerHTML = legend(d) + d.windows.map(([label]) => (label ? `<p><strong>${label}</strong></p>` : "") + svgBox(`${d.title} ${label} with genes, breakpoints and the amplicons of each pool`)).join("")
+      + details(`${d.title} amplicons and primers`, table(["Amplicon", "Gene", head, ...PRIMER_HEAD], d.A.map((a) => [a.n, a.gene || "–", value(a), ...primers(a)])), "gs-wide");
     el.querySelectorAll("svg").forEach((svg, k) => draw(svg, () => drawRegion(svg, g, d, k)));
   });
 
-  document.getElementById("gs-other").innerHTML = table(["Amplicon", "Gene", "Use", ...PRIMER_HEAD], D.other.map((a) => [a.n, a.gene || "–", a.use, ...primers(a)]));
+  document.getElementById("gs-chr11").innerHTML = table(["Amplicon", "Gene", ...PRIMER_HEAD], amplicons.filter((a) => a.reason.startsWith("ch11")).map((a) => [a.n, a.gene || "–", ...primers(a)]));
 
-  document.getElementById("gs-overview").innerHTML = table(["Gene", "Codons marked", ...PAIRS.map((p) => p.join(" + "))], Object.entries(D.genes).map(([g, d]) => [
-    `<a href="#${g.toLowerCase()}">${g}</a>`, d.M.length || "–",
-    ...PAIRS.map((pair) => {
-      const A = d.A.filter((a) => pair.some((p) => a.p.includes(p)));
-      if (!A.length) return "no amplicon";
-      if (!d.M.length) return `${A.length} amplicon${A.length > 1 ? "s" : ""}`;
-      const missed = d.M.filter((m) => !A.some((a) => reads(a, m))).map((m) => m.l);
-      return !missed.length ? "<b>reads all</b>" : "misses " + (missed.length > 8 ? `${missed.length} of ${d.M.length}` : missed.join(", "));
-    }),
-  ]));
+  const cover = (d, pair) => {
+    const A = d.A.filter((a) => pair.some((p) => a.p.includes(p)));
+    if (!A.length) return "no amplicon";
+    if (!d.M?.length) return `${A.length} amplicon${A.length > 1 ? "s" : ""}`;
+    const missed = d.M.filter((m) => !A.some((a) => reads(a, m))).map((m) => m.l);
+    return !missed.length ? "<b>reads all</b>" : "misses " + (missed.length > 8 ? `${missed.length} of ${d.M.length}` : missed.join(", "));
+  };
+  const overview = [...document.querySelectorAll(".gs-gene, .gs-region")].map((el) => {
+    const { gene, region } = el.dataset, d = gene ? D.genes[gene] : D.regions[region], name = gene || d.title;
+    return [`<a href="#${name.toLowerCase()}">${name}</a>`, d.M?.length || "–", ...PAIRS.map((pair) => cover(d, pair))];
+  });
+  document.getElementById("gs-overview").innerHTML = table(["Gene", "Codons marked", "MAD4HatTeR (R1.2 + R2.1)", "PfPHAST (M1.1 + M2.1)"], overview);
 
   // The page grew after loading, so go back to the gene in the address
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();

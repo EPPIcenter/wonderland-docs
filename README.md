@@ -70,6 +70,17 @@ A ChattyBox widget is embedded via `overrides/main.html` so visitors can ask que
    - Place images in `docs/assets/images/`
    - Reference them using relative paths: `![Alt text](assets/images/filename.png)`
 
+### Updating Pools and Targets
+
+The site is the master copy of the released pools.
+
+1. **Edit `docs/assets/pools/targets.csv`**, with one row per target. The target table and the gene coverage maps both read it.
+2. **Update the tables** in `docs/panel-design/pools-and-targets.md` (pool list, recommended combinations and codons of interest).
+3. **Add a new pool name**, if there is one, to `POOLS` in `docs/assets/pools/targets.js` and `docs/assets/gene-coverage/coverage.js`. In `coverage.js`, also check `PAIRS` and its table headings.
+4. **Describe the change** in `docs/panel-design/release-notes.md`.
+
+Gene models and marker codons for the maps are in `docs/assets/gene-coverage/genes.json`.
+
 ### Writing Guidelines
 
 - Use clear, concise language

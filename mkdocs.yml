@@ -7,7 +7,7 @@ repo_name: eppicenter/wonderland-docs
 repo_url: https://github.com/EPPIcenter/wonderland-docs
 edit_uri: edit/main/docs/
 
-copyright: Copyright &copy; 2024 EPPIcenter
+copyright: Copyright &copy; 2024 EPPIcenter. Panel design pages powered by AI (Claude Opus 5.6).
 
 use_directory_urls: true
 
@@ -48,7 +48,7 @@ nav:
     - panel-design/index.md
     - Choosing a panel: panel-design/choosing-a-panel.md
     - Pools and targets: panel-design/pools-and-targets.md
-    - Gene schemes: panel-design/gene-schemes.md
+    - Gene coverage: panel-design/gene-coverage.md
     - Release notes: panel-design/release-notes.md
   - Wet lab:
     - wet-lab/index.md

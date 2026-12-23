@@ -4,7 +4,30 @@ description: The targets, primers and resistance codons in each released MAD4Hat
 
 # Pools and targets
 
-What is in each released primer pool. For how the amplicons fall on each gene, see [Gene schemes](gene-schemes.md). For what changed and when, see [Release notes](release-notes.md).
+## How pool names work
+
+<div class="pool-name">
+  <div class="pool-name__part"><b>R</b><strong>Main use</strong><span>D: diversity<br>R: resistance<br>M: PfPHAST, the minimal panel</span></div>
+  <div class="pool-name__part"><b>1</b><strong>Reaction</strong><span>1: first reaction<br>2: second reaction, run separately</span></div>
+  <div class="pool-name__part"><b>.2</b><strong>Version</strong><span>Higher is newer.<br>R1.2 replaces R1.1</span></div>
+</div>
+
+So **R1.2** is the second version of the resistance pool for reaction 1. A name with no version, such as R1, means the latest one.
+
+## Recommended combinations
+
+Use the latest version of each pool.
+
+| Panel | Reaction 1 | Reaction 2 |
+|:--|:--|:--|
+| **MAD4HatTeR** | D1 + R1 (now D1.1 + R1.2) | R2 (now R2.1) |
+| **PfPHAST** | M1 (now M1.1) | M2 (now M2.1) |
+
+For PfPHAST, adding M1.addon to M1.1 is recommended for more sensitive detection of species other than *P. falciparum*.
+
+To order pools, go to the [Paragon Genomics malaria panel page](https://www.paragongenomics.com/applications/infectious-disease-ngs/malaria-genomic-research).
+
+To see what the amplicons cover in each gene, go to [Gene coverage](gene-coverage.md). For what changed in each version, see the [Release notes](release-notes.md).
 
 ## Pools
 
@@ -17,8 +40,6 @@ What is in each released primer pool. For how the amplicons fall on each gene, s
 | **M1.1** | 41 | Drug and diagnostic resistance, *Plasmodium* spp. identification, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification | – | M2.1, D/R pools |
 | **M2.1** | 15 | Drug resistance, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification. Complements M1.1 for missing codons | – | M1.1, D/R pools |
 | **M1.addon** | 4 | *P. vivax*, *P. malariae*, *P. ovale* and *P. knowlesi* mitochondrial cytb targets for increased sensitivity in non-Pf detection (recommended to add to M1.1) | – | – |
-
-The letter in a pool's name is its main use (D for diversity, R for resistance, M for PfPHAST). The first number is the reaction it is meant for, and the number after the dot is its version. Pools for reaction 1 may be incompatible with pools for reaction 2.
 
 ## Codons of interest by gene
 
@@ -52,10 +73,10 @@ Codons of interest that the recommended combinations cover. This isn't every cod
 
 | Gene | Gene ID | MAD4HatTeR (R1.2 + R2.1) | PfPHAST (M1.1 + M2.1) |
 |:--|:--|:--|:--|
-| CSP | PF3D7_0304600 | 280–398 | 280–397 |
+| CSP | PF3D7_0304600 | 281–397 | 281–396 |
 | Ripr | PF3D7_0323400 | 985 | – |
 | CyRPA | PF3D7_0423800 | – | – |
-| Rh5 | PF3D7_0424100 | 170, 197, 203, 204 | – |
+| Rh5 | PF3D7_0424100 | 147, 170, 197, 203 | – |
 | P113 | PF3D7_1420700 | – | – |
 
 ??? note "Codons of interest in each pool"
@@ -79,10 +100,10 @@ Codons of interest that the recommended combinations cover. This isn't every cod
     | arps10 | PF3D7_1460900 | 127, 128 | 127, 128 | – | – | – |
     | plasmepsin II | PF3D7_1408000 | CNV | CNV | – | CNV | – |
     | plasmepsin III | PF3D7_1408100 | CNV | CNV | – | CNV | – |
-    | CSP | PF3D7_0304600 | 280–344, 377–398 | 280–344, 377–398 | 336–397 | 280–344 | 336–397 |
+    | CSP | PF3D7_0304600 | 281–343, 378–397 | 281–343, 378–397 | 337–396 | 281–343 | 337–396 |
     | Ripr | PF3D7_0323400 | 511, 673, 755, 1039 | – | 985 | – | – |
     | CyRPA | PF3D7_0423800 | 339 | – | – | – | – |
-    | Rh5 | PF3D7_0424100 | 147, 221, 269, 350, 354, 357, 362 | – | 170, 197, 203, 204 | – | – |
+    | Rh5 | PF3D7_0424100 | 147, 221, 269, 350, 354, 357, 362 | – | 147, 170, 197, 203 | – | – |
     | P113 | PF3D7_1420700 | 106, 107, 234 | – | – | – | – |
 
 
@@ -99,4 +120,5 @@ The table needs JavaScript. You can also [open the file](../assets/pools/targets
 - **Coordinates** are on the reference genome in the chromosome column. Start positions are zero-based.
 - **Codons covered** leave out the first and last base of each insert, next to the primers. An asterisk marks a codon that is only partly covered.
 
+<script src="../../assets/pools/load.js" defer></script>
 <script src="../../assets/pools/targets.js" defer></script>

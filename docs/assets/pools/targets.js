@@ -1,18 +1,8 @@
 // Searchable table of all targets on panel-design/pools-and-targets.md, from targets.csv.
 (async () => {
-  const src = document.currentScript.src;
   const root = document.getElementById("pool-targets");
-  const response = await fetch(new URL("targets.csv", src));
-  if (!response.ok) return; // leaves the link to the file
-
-  // Handles quoted fields, which can hold commas
-  const [head, ...lines] = (await response.text()).trim().split("\n").map((line) =>
-    [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2]).replace(/""/g, '"')));
-  const rows = lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]])));
-  rows.forEach((r) => {
-    r.poolList = r.pools.split(";");
-    r.text = Object.values(r).join(" ").toLowerCase();
-  });
+  const rows = await loadTargets(); // if this fails, the link to the file stays
+  rows.forEach((r) => (r.text = Object.values(r).join(" ").toLowerCase()));
 
   const POOLS = ["D1.1", "R1.1", "R1.2", "R2.1", "M1.1", "M2.1", "M1.addon"];
   const CATEGORIES = [...new Set(rows.map((r) => r.category))].sort();
