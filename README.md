@@ -46,7 +46,8 @@ A ChattyBox widget is embedded via `overrides/main.html` so visitors can ask que
 
 - **Documentation source files**: Located in the `docs/` directory
   - Bioinformatic pipeline pages: `docs/*.md` and `docs/blog/` (kept at the top level so their addresses don't change)
-  - Other sections: `docs/panel-design/`, `docs/wet-lab/`, `docs/downstream-analysis/`
+  - Other sections: `docs/panel-design/`, `docs/wet-lab/`, `docs/analysis/`
+  - The main Analysis pages (`docs/analysis.md`, `docs/cnv.md`, `docs/drugres.md`) are also at the top level, for the same reason
   - Assets (images, CSS): `docs/assets/`
 - **Configuration**: `mkdocs.yml` in the repository root
 - **Custom styling**: `docs/assets/css/custom.css`

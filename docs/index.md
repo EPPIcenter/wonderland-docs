@@ -17,7 +17,7 @@ Targeted amplicon sequencing of *Plasmodium* with MAD4HatTeR and PfPHAST, from c
 
 [:material-console: **Bioinformatic pipeline** <span>Go from FASTQ files to allele tables, QC and resistance markers</span>](pipeline.md){ .section-card }
 
-[:material-chart-line: **Analysis** <span>Turn pipeline outputs into answers</span>](downstream-analysis/index.md){ .section-card }
+[:material-chart-line: **Analysis** <span>Estimate copy number and population-level drug resistance from pipeline outputs</span>](analysis.md){ .section-card }
 
 </div>
 

@@ -350,3 +350,92 @@
 .section-card span:not(.twemoji) {
   color: var(--md-default-fg-color--light);
 }
+
+/* Gene schemes (panel-design/gene-schemes.md) */
+.gene-schemes {
+  --gs-ink: #10223a;
+  --gs-mute: #5a6b80;
+  --gs-line: #d9e3ee;
+  --gs-exon: #c3d0de;
+  --gs-r1: #4fb3e8;
+  --gs-m1: #1f5fa8;
+  --gs-r2: #2f9a72;
+  --gs-m2: #17664a;
+  --gs-orange: #d95a00;
+  --gs-violet: #a03a78;
+}
+
+[data-md-color-scheme="slate"] .gene-schemes {
+  --gs-ink: #e8f0f8;
+  --gs-mute: #9fb2c6;
+  --gs-line: #3a4a60;
+  --gs-exon: #4a617b;
+  --gs-r1: #3f9fd6;
+  --gs-m1: #7fb4ee;
+  --gs-r2: #46b98d;
+  --gs-m2: #8fd9b9;
+  --gs-orange: #ff8a3a;
+  --gs-violet: #e58abf;
+}
+
+.gs-scroll {
+  overflow-x: auto;
+}
+
+.gs-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: 900px;
+}
+
+.gs-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.5rem 0;
+  font-size: 0.65rem;
+}
+
+.gs-key i {
+  display: inline-block;
+  width: 24px;
+  height: 11px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.gs-key u {
+  display: inline-block;
+  height: 15px;
+  margin: 0 9px 0 6px;
+  vertical-align: middle;
+}
+
+.gs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.65rem;
+}
+
+.gs-table.gs-wide {
+  min-width: 1080px;
+}
+
+.gs-table th,
+.gs-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--gs-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.gs-table.gs-wide td:first-child {
+  white-space: nowrap;
+}
+
+/* Keep the heading visible below the tall page header when jumping to a gene */
+.md-typeset .gene-schemes h2,
+.md-typeset .gene-schemes h3 {
+  scroll-margin-top: 8rem;
+}

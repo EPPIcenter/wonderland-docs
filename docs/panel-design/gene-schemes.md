@@ -1,4 +1,184 @@
+---
+description: To-scale maps of where each MAD4HatTeR and PfPHAST amplicon falls on each gene.
+---
+
 # Gene schemes
 
-!!! info "Coming soon"
-    Diagrams showing where the amplicons and markers sit on each gene.
+Where the amplicons of each released pool fall on each gene, drawn to scale on 3D7 coordinates. Reaction 1 pools (R1, M1) are blue and reaction 2 pools (R2, M2) are green. Hover over an amplicon or a marker for details, and scroll sideways if a scheme is wider than your screen.
+
+<div class="gene-schemes" markdown>
+
+## All genes at a glance
+
+Marker codons that each pair of pools doesn't read.
+
+<div class="gs-scroll"><table class="gs-table" id="gs-overview"></table></div>
+
+## Drug resistance
+
+### ubp1
+
+PF3D7_0104300, Pf3D7_01_v3:188420–201324, plus strand, 3 coding exons, 3499 codons.
+
+<div class="gs-gene" data-gene="ubp1"></div>
+
+### dhfr
+
+PF3D7_0417200, Pf3D7_04_v3:747897–750065, plus strand, 1 coding exon, 608 codons. The bifunctional dhfr-ts gene. Only the dhfr part, at the start, has amplicons.
+
+<div class="gs-gene" data-gene="dhfr"></div>
+
+### mdr1
+
+PF3D7_0523000, Pf3D7_05_v3:955955–963095, plus strand, 1 coding exon, 1419 codons. Copy number also matters, but isn't drawn here.
+
+<div class="gs-gene" data-gene="mdr1"></div>
+
+### aat1
+
+PF3D7_0629500, Pf3D7_06_v3:1213102–1217313, minus strand, 2 coding exons, 606 codons.
+
+<div class="gs-gene" data-gene="aat1"></div>
+
+### crt
+
+PF3D7_0709000, Pf3D7_07_v3:403222–406317, plus strand, 13 coding exons, 424 codons.
+
+<div class="gs-gene" data-gene="crt"></div>
+
+### px1
+
+PF3D7_0720700, Pf3D7_07_v3:889883–899213, plus strand, 4 coding exons, 2166 codons.
+
+<div class="gs-gene" data-gene="px1"></div>
+
+### dhps
+
+PF3D7_0810800, Pf3D7_08_v3:547896–551057, plus strand, 3 coding exons, 706 codons. 3D7 already carries the resistant G at codon 437.
+
+<div class="gs-gene" data-gene="dhps"></div>
+
+### pph
+
+PF3D7_1012700, Pf3D7_10_v3:485372–491888, plus strand, 3 coding exons, 1438 codons.
+
+<div class="gs-gene" data-gene="pph"></div>
+
+### coronin
+
+PF3D7_1251200, Pf3D7_12_v3:2091731–2094720, plus strand, 3 coding exons, 602 codons.
+
+<div class="gs-gene" data-gene="coronin"></div>
+
+### fd
+
+PF3D7_1318100, Pf3D7_13_v3:748160–749415, minus strand, 1 coding exon, 194 codons. Ferredoxin.
+
+<div class="gs-gene" data-gene="fd"></div>
+
+### PF3D7_1322700
+
+Pf3D7_13_v3:958097–959380, minus strand, 1 coding exon, 318 codons.
+
+<div class="gs-gene" data-gene="PF3D7_1322700"></div>
+
+### k13
+
+PF3D7_1343700, Pf3D7_13_v3:1724817–1726997, minus strand, 1 coding exon, 726 codons.
+
+<div class="gs-gene" data-gene="k13"></div>
+
+### exo
+
+PF3D7_1362500, Pf3D7_13_v3:2502730–2505875, plus strand, 2 coding exons, 713 codons. 3′–5′ exonuclease.
+
+<div class="gs-gene" data-gene="exo"></div>
+
+### mdr2
+
+PF3D7_1447900, Pf3D7_14_v3:1953474–1959147, minus strand, 1 coding exon, 1024 codons.
+
+<div class="gs-gene" data-gene="mdr2"></div>
+
+### arps10
+
+PF3D7_1460900, Pf3D7_14_v3:2480089–2482257, plus strand, 5 coding exons, 268 codons.
+
+<div class="gs-gene" data-gene="arps10"></div>
+
+### pm2
+
+PF3D7_1408000, Pf3D7_14_v3:292244–295261, plus strand, 1 coding exon, 453 codons. Plasmepsin II. These amplicons measure copy number, so no codons are marked.
+
+<div class="gs-gene" data-gene="pm2"></div>
+
+### pm3
+
+PF3D7_1408100, Pf3D7_14_v3:296683–299101, plus strand, 1 coding exon, 451 codons. Plasmepsin III. These amplicons measure copy number, so no codons are marked.
+
+<div class="gs-gene" data-gene="pm3"></div>
+
+## Immune
+
+### csp
+
+PF3D7_0304600, Pf3D7_03_v3:221112–223145, minus strand, 1 coding exon, 397 codons. The NANP repeats and the Th2R and Th3R epitopes are drawn as landmarks.
+
+<div class="gs-gene" data-gene="csp"></div>
+
+### ripr
+
+PF3D7_0323400, Pf3D7_03_v3:980289–984435, minus strand, 1 coding exon, 1086 codons.
+
+<div class="gs-gene" data-gene="ripr"></div>
+
+### cyrpa
+
+PF3D7_0423800, Pf3D7_04_v3:1075910–1077829, plus strand, 2 coding exons, 362 codons.
+
+<div class="gs-gene" data-gene="cyrpa"></div>
+
+### rh5
+
+PF3D7_0424100, Pf3D7_04_v3:1082005–1084464, minus strand, 2 coding exons, 526 codons.
+
+<div class="gs-gene" data-gene="rh5"></div>
+
+### p113
+
+PF3D7_1420700, Pf3D7_14_v3:857678–863689, plus strand, 2 coding exons, 969 codons.
+
+<div class="gs-gene" data-gene="p113"></div>
+
+## Diagnostic
+
+These genes have no resistance codons, so the orange lines are deletion breakpoints. The telomere is to the right, and a deletion removes everything to the right of its breakpoint. Numbers under each bar are the insert start.
+
+### hrp2
+
+PF3D7_0831800, Pf3D7_08_v3:1373212–1376988, minus strand, 2 exons.
+
+<div class="gs-hrp" data-gene="hrp2"></div>
+
+### hrp3
+
+PF3D7_1372200, Pf3D7_13_v3:2840236–2842840, minus strand, 2 coding exons.
+
+<div class="gs-hrp" data-gene="hrp3"></div>
+
+### Chromosome 11 and long controls
+
+The chromosome 11 amplicons flag the segment that is duplicated onto chromosome 13 in many hrp3 deletions. The long amplicons (over 275 bp) are internal controls for the long hrp3 ones.
+
+<div class="gs-scroll"><table class="gs-table gs-wide" id="gs-other"></table></div>
+
+</div>
+
+## Notes
+
+- **Codon ranges** count only whole codons, and leave out one base next to each primer.
+- **Marker classes** (validated, candidate, potential) come from the WHO compendium of molecular markers, version 1.0. For crt, dhfr and dhps, many changes are classed as part of a haplotype. Those carry the best class of any haplotype they belong to.
+- **Gene models** come from PlasmoDB. The hrp2 and hrp3 models and breakpoints come from [MalariaGEN Pf8](https://malariagen.github.io/parasite-data/pf8/evolution_malaria_control/Figure_HRPDeletion.html).
+- **Amplicons and primers** match the [pipeline's panel files](https://github.com/EPPIcenter/mad4hatter/tree/main/panel_information).
+
+<script src="../../assets/gene-schemes/schemes.js" defer></script>
