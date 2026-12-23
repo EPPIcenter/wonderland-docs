@@ -6,7 +6,6 @@ MAD4HatTeR and PfPHAST are two sets of primer pools for sequencing *Plasmodium*.
 - [Pools and targets](pools-and-targets.md): how pool names work, which pools to combine, and what is in each one
 - [Gene coverage](gene-coverage.md): what the amplicons cover in each resistance, immune and diagnostic gene
 - [Diversity targets](diversity-targets.md): where the diversity targets are, the genes they fall in, and their heterozygosity
-- [Panels in use](panels-in-use.md): the papers to cite, and studies that used the panels
 - [Downloads](downloads.md): BED files, target lists and supplementary data
 - [Release notes](release-notes.md): what changed in each release
 

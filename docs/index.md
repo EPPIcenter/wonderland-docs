@@ -21,4 +21,6 @@ Targeted amplicon sequencing of *Plasmodium* with MAD4HatTeR and PfPHAST, from c
 
 </div>
 
+**See what others have done:** [MAD4HatTeR in use](in-use.md) lists the studies and the papers to cite.
+
 **Already have sequencing data?** Go straight to [Getting Started](getting-started.md) with the pipeline.

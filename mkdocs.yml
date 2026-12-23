@@ -50,7 +50,6 @@ nav:
     - Pools and targets: panels/pools-and-targets.md
     - Gene coverage: panels/gene-coverage.md
     - Diversity targets: panels/diversity-targets.md
-    - Panels in use: panels/panels-in-use.md
     - Downloads: panels/downloads.md
     - Release notes: panels/release-notes.md
   - Wet lab:
@@ -76,6 +75,7 @@ nav:
     - CNV: cnv.md
     - Population-level drug resistance: drugres.md
     - Tutorials: analysis/tutorials.md
+  - MAD4HatTeR in use: in-use.md
   - Blog:
     - blog/index.md
     - blog/analysis-blog.md

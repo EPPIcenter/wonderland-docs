@@ -1,8 +1,12 @@
 ---
 description: Papers that describe MAD4HatTeR and PfPHAST, and studies that used them.
+hide:
+  - navigation
 ---
 
-# Panels in use
+# MAD4HatTeR in use
+
+Who is using MAD4HatTeR, and what they have learned with it.
 
 At least 24 laboratories use MAD4HatTeR or PfPHAST, according to the [PfPHAST preprint](https://doi.org/10.64898/2026.09.26.754026).
 
