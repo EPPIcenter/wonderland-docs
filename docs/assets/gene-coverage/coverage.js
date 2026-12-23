@@ -1,4 +1,4 @@
-// Draws the maps on panel-design/gene-coverage.md. Amplicons come from pools/targets.csv, gene models and markers from genes.json.
+// Draws the maps on panels/gene-coverage.md. Amplicons come from pools/targets.csv, gene models and markers from genes.json.
 (async () => {
   const src = document.currentScript.src;
   const [targets, D] = await Promise.all([loadTargets(), fetch(new URL("genes.json", src)).then((r) => r.json())]);
@@ -14,6 +14,7 @@
   const LEFT = 104, RIGHT = 16, MIN_WIDTH = 900;
 
   const rx = (pool) => pool.slice(0, 2);
+  const name = (pool) => `${rx(pool)}<span class="v">${pool.slice(2)}</span>`; // the version isn't bold
   const color = (pool) => `var(--gs-${rx(pool).toLowerCase()})`;
   const reads = (a, m) => a.c[0] <= m.c && m.c <= a.c[1];
   const inPool = (list, pool) => list.filter((a) => a.p.includes(pool));
@@ -82,7 +83,7 @@
       svg += `<rect x=".75" y="${y0 + 0.75}" width="${W - 1.5}" height="${y - y0 - 3}" rx="5" fill="none" stroke="var(--gs-${panel.toLowerCase()})" stroke-width="1.5"/>`;
     });
     rows.forEach((r) => {
-      svg += `<line x1="14" x2="${W - RIGHT}" y1="${r.y}" y2="${r.y}" stroke="var(--gs-line)"/>` + text(14, r.y + 17, r.pool, strong);
+      svg += `<line x1="14" x2="${W - RIGHT}" y1="${r.y}" y2="${r.y}" stroke="var(--gs-line)"/>` + text(14, r.y + 17, `${rx(r.pool)}<tspan font-weight="400">${r.pool.slice(2)}</tspan>`, strong);
       if (!r.items.length) svg += text(LEFT + 8, r.y + 17, "no amplicon");
     });
     return { rows, svg, bottom: y };
@@ -253,7 +254,7 @@
     const g = el.dataset.gene, d = D.genes[g];
     const yes = (p, m) => (inPool(d.A, p).some((a) => reads(a, m)) ? "yes" : "–");
     el.innerHTML = legend(d) + svgBox(`${g} gene with exons, marker codons and the amplicons of each pool`)
-      + (d.M.length ? details(`${g} markers read by each pool`, table(["Marker", "Class", ...POOLS], d.M.map((m) => [`<b>${m.l}</b>`, CLASS[m.k] + (m.n ? `<br><small>${m.n}</small>` : ""), ...POOLS.map((p) => yes(p, m))]))) : "")
+      + (d.M.length ? details(`${g} markers read by each pool`, table(["Marker", "Class", ...POOLS.map(name)], d.M.map((m) => [`<b>${m.l}</b>`, CLASS[m.k] + (m.n ? `<br><small>${m.n}</small>` : ""), ...POOLS.map((p) => yes(p, m))]))) : "")
       + details(`${g} amplicons and primers`, table(["Amplicon", "Codons", ...PRIMER_HEAD], d.A.map((a) => [a.n, `${a.c[0]}–${a.c[1]}`, ...primers(a)])), "gs-wide");
     const svg = el.querySelector("svg");
     draw(svg, () => drawGene(svg, g, d));
@@ -286,7 +287,7 @@
     const { gene, region } = el.dataset, d = gene ? D.genes[gene] : D.regions[region], name = gene || d.title;
     return [`<a href="#${name.toLowerCase()}">${name}</a>`, d.M?.length || "–", ...PAIRS.map((pair) => cover(d, pair))];
   });
-  document.getElementById("gs-overview").innerHTML = table(["Gene", "Codons marked", "MAD4HatTeR (R1.2 + R2.1)", "PfPHAST (M1.1 + M2.1)"], overview);
+  document.getElementById("gs-overview").innerHTML = table(["Gene", "Codons marked", `MAD4HatTeR (${PAIRS[0].map(name).join(" + ")})`, `PfPHAST (${PAIRS[1].map(name).join(" + ")})`], overview);
 
   // The page grew after loading, so go back to the gene in the address
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -22,7 +22,7 @@ Once you have mad4hatter pipeline outputs for a sequencing run, the next critica
 At a minimum, you should:
 * Check that control samples behave as expected
 * Apply filtering thresholds (recommended minimum: **WSAF ≥ 1%**)
-See the [QC page](../qc.md) for more information. 
+See the [Quality Control page](../qc.md) for more information. 
 
 ## Merging Data from Across Runs
 

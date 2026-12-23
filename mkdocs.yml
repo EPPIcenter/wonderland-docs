@@ -1,5 +1,5 @@
-site_name: Wonderland
-site_description: Panel design, wet lab, bioinformatic pipeline and analysis for MAD4HatTeR and PfPHAST amplicon sequencing
+site_name: WONDERLAND
+site_description: Panels, wet lab, bioinformatic pipeline and analysis for MAD4HatTeR and PfPHAST amplicon sequencing
 site_url: https://eppicenter.github.io/wonderland-docs/
 site_author: EPPIcenter
 
@@ -7,7 +7,7 @@ repo_name: eppicenter/wonderland-docs
 repo_url: https://github.com/EPPIcenter/wonderland-docs
 edit_uri: edit/main/docs/
 
-copyright: Copyright &copy; 2024 EPPIcenter. Panel design pages powered by AI (Claude Opus 5.6).
+copyright: Copyright &copy; 2024 EPPIcenter. Panels and wet lab pages powered by AI (Claude Opus 5.6).
 
 use_directory_urls: true
 
@@ -44,18 +44,23 @@ theme:
 
 nav:
   - Home: index.md
-  - Panel design:
-    - panel-design/index.md
-    - Choosing a panel: panel-design/choosing-a-panel.md
-    - Pools and targets: panel-design/pools-and-targets.md
-    - Gene coverage: panel-design/gene-coverage.md
-    - Release notes: panel-design/release-notes.md
+  - Panels:
+    - panels/index.md
+    - Choosing a panel: panels/choosing-a-panel.md
+    - Pools and targets: panels/pools-and-targets.md
+    - Gene coverage: panels/gene-coverage.md
+    - Diversity targets: panels/diversity-targets.md
+    - Panels in use: panels/panels-in-use.md
+    - Downloads: panels/downloads.md
+    - Release notes: panels/release-notes.md
   - Wet lab:
     - wet-lab/index.md
+    - Ordering: wet-lab/ordering.md
     - Protocols: wet-lab/protocols.md
-    - Primer pools: wet-lab/primer-pools.md
+    - Magnetic bead QC: wet-lab/bead-qc.md
+    - Primer dimers: wet-lab/primer-dimers.md
     - Controls: wet-lab/controls.md
-    - Troubleshooting: wet-lab/troubleshooting.md
+    - FAQ and troubleshooting: wet-lab/troubleshooting.md
   - Bioinformatic pipeline:
     - Overview: pipeline.md
     - Getting Started: getting-started.md
@@ -65,16 +70,19 @@ nav:
     - Pipeline Resources: resources.md
     - Bespoke Pools/Panels: custom-pools.md
     - Pipeline Steps: pipeline-steps.md
-    - QC: qc.md
-    - Blog:
-      - blog/index.md
-      - blog/analysis-blog.md
-      - blog/v100-release.md
+    - Quality Control: qc.md
   - Analysis:
     - Overview: analysis.md
     - CNV: cnv.md
     - Population-level drug resistance: drugres.md
     - Tutorials: analysis/tutorials.md
+  - Blog:
+    - blog/index.md
+    - blog/analysis-blog.md
+    - blog/v100-release.md
+
+hooks:
+  - hooks/bed_files.py
 
 plugins:
   - search

@@ -1,4 +1,4 @@
-// Searchable table of all targets on panel-design/pools-and-targets.md, from targets.csv.
+// Searchable table of all targets on panels/pools-and-targets.md, from targets.csv.
 (async () => {
   const root = document.getElementById("pool-targets");
   const rows = await loadTargets(); // if this fails, the link to the file stays

@@ -12,7 +12,19 @@ description: The targets, primers and resistance codons in each released MAD4Hat
   <div class="pool-name__part"><b>.2</b><strong>Version</strong><span>Higher is newer.<br>R1.2 replaces R1.1</span></div>
 </div>
 
-So **R1.2** is the second version of the resistance pool for reaction 1. A name with no version, such as R1, means the latest one.
+So **R1**.2 is the second version of the resistance pool for reaction 1. A name with no version, such as **R1**, means the latest one.
+
+??? question "What are v4.1A, v4.1B, v4.2 and v5.5?"
+    Those are the legacy names of the same pools, from before we renamed them in January 2025. The primers didn't change. You may still see the old names in papers, on tubes and in older pipeline runs.
+
+    | Legacy name | Also written | Name now |
+    |:--|:--|:--|
+    | v4.1A | 1A | **D1**.1 |
+    | v4.1B | 1B | **R1**.1 |
+    | v4.2 | 2 | **R2**.1 |
+    | v5.5 | 5 | **R1**.2 |
+
+    **M1**.1, **M2**.1 and **M1**.addon have no legacy name.
 
 ## Recommended combinations
 
@@ -20,26 +32,26 @@ Use the latest version of each pool.
 
 | Panel | Reaction 1 | Reaction 2 |
 |:--|:--|:--|
-| **MAD4HatTeR** | D1 + R1 (now D1.1 + R1.2) | R2 (now R2.1) |
-| **PfPHAST** | M1 (now M1.1) | M2 (now M2.1) |
+| **MAD4HatTeR** | **D1** + **R1** (now **D1**.1 + **R1**.2) | **R2** (now **R2**.1) |
+| **PfPHAST** | **M1** (now **M1**.1) | **M2** (now **M2**.1) |
 
 For PfPHAST, adding M1.addon to M1.1 is recommended for more sensitive detection of species other than *P. falciparum*.
 
-To order pools, go to the [Paragon Genomics malaria panel page](https://www.paragongenomics.com/applications/infectious-disease-ngs/malaria-genomic-research).
+To buy them, see [Ordering](../wet-lab/ordering.md).
 
 To see what the amplicons cover in each gene, go to [Gene coverage](gene-coverage.md). For what changed in each version, see the [Release notes](release-notes.md).
 
 ## Pools
 
-| Pool | Targets | Contents | Previous name | Incompatible in one reaction with |
+| Pool | Targets | Contents | Legacy name | Incompatible in one reaction with |
 |:--|:--|:--|:--|:--|
-| **D1.1** | 170 | Targets with high heterozygosity and *Plasmodium* spp. identification | v4.1A | – |
-| **R1.1** | 82 | Drug and diagnostic resistance, *Plasmodium* spp. identification, immune-related targets | v4.1B | R2.1, R1.2 |
-| **R2.1** | 31 | Drug and diagnostic resistance, immune-related targets. Complements R1.1 for missing codons | v4.2 | R1.1, R1.2 |
-| **R1.2** | 47 | Drug and diagnostic resistance, *Plasmodium* spp. identification, immune-related targets. Subset of R1.1 to reduce primer dimer and increase sensitivity | v5.5 | R2.1, R1.1 |
-| **M1.1** | 41 | Drug and diagnostic resistance, *Plasmodium* spp. identification, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification | – | M2.1, D/R pools |
-| **M2.1** | 15 | Drug resistance, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification. Complements M1.1 for missing codons | – | M1.1, D/R pools |
-| **M1.addon** | 4 | *P. vivax*, *P. malariae*, *P. ovale* and *P. knowlesi* mitochondrial cytb targets for increased sensitivity in non-Pf detection (recommended to add to M1.1) | – | – |
+| **D1**.1 | 170 | Targets with high heterozygosity and *Plasmodium* spp. identification | v4.1A | – |
+| **R1**.1 | 82 | Drug and diagnostic resistance, *Plasmodium* spp. identification, immune-related targets | v4.1B | R2.1, R1.2 |
+| **R2**.1 | 31 | Drug and diagnostic resistance, immune-related targets. Complements R1.1 for missing codons | v4.2 | R1.1, R1.2 |
+| **R1**.2 | 47 | Drug and diagnostic resistance, *Plasmodium* spp. identification, immune-related targets. Subset of R1.1 to reduce [primer dimers](../wet-lab/primer-dimers.md) and increase sensitivity | v5.5 | R2.1, R1.1 |
+| **M1**.1 | 41 | Drug and diagnostic resistance, *Plasmodium* spp. identification, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification | – | M2.1, D/R pools |
+| **M2**.1 | 15 | Drug resistance, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification. Complements M1.1 for missing codons | – | M1.1, D/R pools |
+| **M1**.addon | 4 | *P. vivax*, *P. malariae*, *P. ovale* and *P. knowlesi* mitochondrial cytb targets for increased sensitivity in non-Pf detection (recommended to add to M1.1) | – | – |
 
 ## Codons of interest by gene
 
@@ -47,7 +59,9 @@ Codons of interest that the recommended combinations cover. This isn't every cod
 
 ### Drug resistance
 
-| Gene | Gene ID | MAD4HatTeR (R1.2 + R2.1) | PfPHAST (M1.1 + M2.1) |
+For what each mutation means and how strong the evidence is, see the WHO [compendium of molecular markers](https://www.who.int/tools/compendium-of-molecular-markers-for-antimalarial-drug-resistance).
+
+| Gene | Gene ID | MAD4HatTeR (R1<span class="v">.2</span> + R2<span class="v">.1</span>) | PfPHAST (M1<span class="v">.1</span> + M2<span class="v">.1</span>) |
 |:--|:--|:--|:--|
 | ubp-1 | PF3D7_0104300 | 1525 | – |
 | dhfr-ts | PF3D7_0417200 | 16, 51, 59, 108, 164, 185 | 16, 51, 59, 108, 164 |
@@ -71,7 +85,7 @@ Codons of interest that the recommended combinations cover. This isn't every cod
 
 ### Immune
 
-| Gene | Gene ID | MAD4HatTeR (R1.2 + R2.1) | PfPHAST (M1.1 + M2.1) |
+| Gene | Gene ID | MAD4HatTeR (R1<span class="v">.2</span> + R2<span class="v">.1</span>) | PfPHAST (M1<span class="v">.1</span> + M2<span class="v">.1</span>) |
 |:--|:--|:--|:--|
 | CSP | PF3D7_0304600 | 281–397 | 281–396 |
 | Ripr | PF3D7_0323400 | 985 | – |
@@ -81,7 +95,7 @@ Codons of interest that the recommended combinations cover. This isn't every cod
 
 ??? note "Codons of interest in each pool"
 
-    | Gene | Gene ID | R1.1 | R1.2 | R2.1 | M1.1 | M2.1 |
+    | Gene | Gene ID | R1<span class="v">.1</span> | R1<span class="v">.2</span> | R2<span class="v">.1</span> | M1<span class="v">.1</span> | M2<span class="v">.1</span> |
     |:--|:--|:--|:--|:--|:--|:--|
     | ubp-1 | PF3D7_0104300 | 1525 | 1525 | – | – | – |
     | dhfr-ts | PF3D7_0417200 | 16, 51, 59, 108, 164 | 16, 51, 59, 108, 164 | 185 | 16, 51, 59, 108, 164 | – |

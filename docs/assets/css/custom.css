@@ -29,18 +29,16 @@
   color: rgba(255, 255, 255, 0.8) !important;
 }
 
-/* Make header logo larger */
-.md-header__button.md-logo img,
-.md-header__button.md-logo svg {
-  width: 120px !important;
-  height: auto !important;
+/* Header logo: a little taller than the default */
+.md-header__button.md-logo {
+  margin: 0.1rem;
+  padding: 0.1rem;
 }
 
-@media screen and (max-width: 768px) {
-  .md-header__button.md-logo img,
-  .md-header__button.md-logo svg {
-    width: 100px !important;
-  }
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  width: 2.7rem;
+  height: 2.7rem;
 }
 
 /* Navigation tabs styling to match blue theme */
@@ -351,7 +349,7 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* Gene coverage (panel-design/gene-coverage.md) */
+/* Gene coverage (panels/gene-coverage.md) */
 .gene-coverage {
   --gs-ink: #10223a;
   --gs-mute: #5a6b80;
@@ -442,13 +440,7 @@
   white-space: nowrap;
 }
 
-/* Keep the heading visible below the tall page header when jumping to a gene */
-.md-typeset .gene-coverage h2,
-.md-typeset .gene-coverage h3 {
-  scroll-margin-top: 8rem;
-}
-
-/* Target table (panel-design/pools-and-targets.md) */
+/* Target table (panels/pools-and-targets.md) */
 .pt-controls {
   display: flex;
   flex-wrap: wrap;
@@ -528,7 +520,7 @@
   font-family: var(--md-code-font-family);
 }
 
-/* How pool names work (panel-design/pools-and-targets.md) */
+/* How pool names work (panels/pools-and-targets.md) */
 .pool-name {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -552,4 +544,98 @@
 
 .pool-name__part strong {
   font-size: 0.8rem;
+}
+
+.pool-name__part:last-child b {
+  font-weight: 300;
+}
+
+/* Pool version inside bold text, such as the .2 in R1.2 */
+.v {
+  font-weight: 400;
+}
+
+/* Diversity targets (panels/diversity-targets.md) */
+.dv {
+  --dv-1: #a9cde6;
+  --dv-2: #3f8fc4;
+  --dv-3: #0b3d70;
+  --dv-dot: #d95a00;
+}
+
+[data-md-color-scheme="slate"] .dv {
+  --dv-1: #33597a;
+  --dv-2: #5aa9de;
+  --dv-3: #d6ecff;
+  --dv-dot: #ff8a3a;
+}
+
+.dv .dv-1 { fill: var(--dv-1); background: var(--dv-1); }
+.dv .dv-2 { fill: var(--dv-2); background: var(--dv-2); }
+.dv .dv-3 { fill: var(--dv-3); background: var(--dv-3); }
+.dv .dv-dot { fill: var(--dv-dot); background: var(--dv-dot); }
+
+.dv .dv-chr {
+  fill: var(--md-default-fg-color--lightest);
+}
+
+.dv svg text {
+  font-size: 12px;
+  fill: var(--md-default-fg-color--light);
+}
+
+.dv-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  font-size: 0.65rem;
+}
+
+.dv-key i,
+.dv-key b {
+  display: inline-block;
+  width: 5px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.dv-key b {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dv th button {
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dv th[aria-sort] button::after {
+  content: " ↑";
+}
+
+.dv th[aria-sort="descending"] button::after {
+  content: " ↓";
+}
+
+.dv .pt-product {
+  min-width: 12rem;
+}
+
+@media print {
+  .no-print,
+  .md-typeset .headerlink,
+  .md-source-file {
+    display: none !important;
+  }
+
+  .md-typeset table:not([class]) th {
+    min-width: 0;
+  }
+
+  .md-typeset table:not([class]) :is(th, td) {
+    padding: 0.4rem 0.5rem;
+  }
 }

@@ -1,8 +1,9 @@
-// Reads targets.csv, the master list of targets. Used by targets.js and gene-coverage/coverage.js.
-window.loadTargets = (() => {
-  const url = new URL("targets.csv", document.currentScript.src);
-  return async () => {
-    const response = await fetch(url);
+// Reads the CSV files in this folder. targets.csv is the master list of targets.
+// Used by targets.js, diversity.js and gene-coverage/coverage.js.
+window.loadCsv = (() => {
+  const base = document.currentScript.src;
+  return async (name) => {
+    const url = new URL(name, base), response = await fetch(url);
     if (!response.ok) throw new Error(`Could not load ${url}`);
     // Handles quoted fields, which can hold commas
     const [head, ...lines] = (await response.text()).trim().split(/\r?\n/).map((line) =>
@@ -14,3 +15,4 @@ window.loadTargets = (() => {
     });
   };
 })();
+window.loadTargets = () => loadCsv("targets.csv");

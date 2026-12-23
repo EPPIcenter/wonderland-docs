@@ -6,6 +6,8 @@ description: To-scale maps of what each MAD4HatTeR and PfPHAST amplicon covers i
 
 Which part of each gene the amplicons of each released pool cover, drawn to scale on 3D7 coordinates. MAD4HatTeR pools are blue and PfPHAST pools are green. New to the pool names? See [how they work](pools-and-targets.md#how-pool-names-work).
 
+Diversity targets fall in other genes, which are listed in [Diversity targets](diversity-targets.md).
+
 Hover over an amplicon or a marker for details, and scroll sideways if a map is wider than your screen.
 
 <div class="gene-coverage" markdown>
@@ -17,6 +19,8 @@ Marker codons that each pair of pools doesn't read.
 <div class="gs-scroll"><table class="gs-table" id="gs-overview"></table></div>
 
 ## Drug resistance
+
+For the evidence behind each marker, see the WHO [compendium of molecular markers](https://www.who.int/tools/compendium-of-molecular-markers-for-antimalarial-drug-resistance).
 
 ### ubp1
 
@@ -175,7 +179,7 @@ These amplicons flag the segment that is duplicated onto chromosome 13 in many h
 ## Notes
 
 - **Codon ranges** count only whole codons, and leave out one base next to each primer.
-- **Marker classes** (validated, candidate, potential) come from the WHO compendium of molecular markers, version 1.0. For crt, dhfr and dhps, many changes are classed as part of a haplotype. Those carry the best class of any haplotype they belong to.
+- **Marker classes** (validated, candidate, potential) come from the WHO [compendium of molecular markers](https://www.who.int/tools/compendium-of-molecular-markers-for-antimalarial-drug-resistance), version 1.0. For crt, dhfr and dhps, many changes are classed as part of a haplotype. Those carry the best class of any haplotype they belong to.
 - **Codons of interest** are the other codons listed in [Pools and targets](pools-and-targets.md#codons-of-interest-by-gene). They are labelled with the amino acid in 3D7.
 - **Gene models** come from PlasmoDB. The hrp2 and hrp3 models and breakpoints come from [MalariaGEN Pf8](https://malariagen.github.io/parasite-data/pf8/evolution_malaria_control/Figure_HRPDeletion.html).
 - **Amplicons and primers** come from the [target table](pools-and-targets.md#all-targets).

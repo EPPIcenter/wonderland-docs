@@ -45,8 +45,9 @@ A ChattyBox widget is embedded via `overrides/main.html` so visitors can ask que
 ### Documentation Structure
 
 - **Documentation source files**: Located in the `docs/` directory
-  - Bioinformatic pipeline pages: `docs/*.md` and `docs/blog/` (kept at the top level so their addresses don't change)
-  - Other sections: `docs/panel-design/`, `docs/wet-lab/`, `docs/analysis/`
+  - Bioinformatic pipeline pages: `docs/*.md` (kept at the top level so their addresses don't change)
+  - Other sections: `docs/panels/`, `docs/wet-lab/`, `docs/analysis/`
+  - The blog covers all sections. Its files stay in `docs/blog/`
   - The main Analysis pages (`docs/analysis.md`, `docs/cnv.md`, `docs/drugres.md`) are also at the top level, for the same reason
   - Assets (images, CSS): `docs/assets/`
 - **Configuration**: `mkdocs.yml` in the repository root
@@ -75,9 +76,15 @@ A ChattyBox widget is embedded via `overrides/main.html` so visitors can ask que
 The site is the master copy of the released pools.
 
 1. **Edit `docs/assets/pools/targets.csv`**, with one row per target. The target table and the gene coverage maps both read it.
-2. **Update the tables** in `docs/panel-design/pools-and-targets.md` (pool list, recommended combinations and codons of interest).
+2. **Update the tables** in `docs/panels/pools-and-targets.md` (pool list, recommended combinations and codons of interest).
 3. **Add a new pool name**, if there is one, to `POOLS` in `docs/assets/pools/targets.js` and `docs/assets/gene-coverage/coverage.js`. In `coverage.js`, also check `PAIRS` and its table headings.
-4. **Describe the change** in `docs/panel-design/release-notes.md`.
+4. **Describe the change** in `docs/panels/release-notes.md`.
+
+The BED files on the Downloads page are written from `targets.csv` each time the site is built (`hooks/bed_files.py`). If the target counts or recommended combinations change, update the tables in `docs/panels/downloads.md` and `COMBINATIONS` in the hook.
+
+`docs/assets/pools/diversity.csv` holds the genes and published heterozygosity of the diversity targets.
+
+`docs/assets/downloads/magnetic-bead-qc.pdf` is printed from the Magnetic bead QC page. Print it again to PDF when that page changes.
 
 Gene models and marker codons for the maps are in `docs/assets/gene-coverage/genes.json`.
 
