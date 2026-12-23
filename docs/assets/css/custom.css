@@ -303,3 +303,50 @@
 }
 
 
+/* Home page section cards */
+.section-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.section-cards p {
+  margin: 0;
+}
+
+.md-typeset .section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 2px solid var(--md-default-fg-color--lighter);
+  border-radius: 8px;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+
+.md-typeset .section-card:hover,
+.md-typeset .section-card:focus-visible {
+  border-color: var(--eppicenter-blue);
+}
+
+.section-card .twemoji {
+  --md-icon-size: 1.8rem;
+  height: 1.8rem;
+  color: var(--eppicenter-blue);
+}
+
+.section-card .twemoji svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.section-card strong {
+  font-size: 0.95rem;
+}
+
+.section-card span:not(.twemoji) {
+  color: var(--md-default-fg-color--light);
+}

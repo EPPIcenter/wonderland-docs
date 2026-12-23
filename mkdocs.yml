@@ -1,5 +1,5 @@
-site_name: mad4hatter
-site_description: Multiplex Amplicons for Drugs, Diagnostics, Diversity, and Differentiation using High Throughput Targeted Resequencing
+site_name: Wonderland
+site_description: Panel design, wet lab, bioinformatic pipeline and analysis for MAD4HatTeR and PfPHAST amplicon sequencing
 site_url: https://eppicenter.github.io/wonderland-docs/
 site_author: EPPIcenter
 
@@ -44,22 +44,40 @@ theme:
 
 nav:
   - Home: index.md
-  - Getting Started: getting-started.md
-  - Running the Pipeline: execution.md
-  - Advanced Pipeline Parameters: parameters.md
-  - Pipeline Outputs: pipeline-outputs.md
-  - Pipeline Resources: resources.md
-  - Bespoke Pools/Panels: custom-pools.md
-  - Pipeline Steps: pipeline-steps.md
-  - QC: qc.md
+  - Panel design:
+    - panel-design/index.md
+    - Choosing a panel: panel-design/choosing-a-panel.md
+    - Pools and targets: panel-design/pools-and-targets.md
+    - Gene schemes: panel-design/gene-schemes.md
+    - Design history: panel-design/design-history.md
+  - Wet lab:
+    - wet-lab/index.md
+    - Protocols: wet-lab/protocols.md
+    - Primer pools: wet-lab/primer-pools.md
+    - Controls: wet-lab/controls.md
+    - Troubleshooting: wet-lab/troubleshooting.md
+  - Bioinformatic pipeline:
+    - Overview: pipeline.md
+    - Getting Started: getting-started.md
+    - Running the Pipeline: execution.md
+    - Advanced Pipeline Parameters: parameters.md
+    - Pipeline Outputs: pipeline-outputs.md
+    - Pipeline Resources: resources.md
+    - Bespoke Pools/Panels: custom-pools.md
+    - Pipeline Steps: pipeline-steps.md
+    - QC: qc.md
+    - Analysis:
+      - analysis.md
+      - CNV: cnv.md
+      - Population-level drug resistance: drugres.md
+    - Blog:
+      - blog/index.md
+      - blog/analysis-blog.md
+      - blog/v100-release.md
+  # Not in docs/analysis/, because docs/analysis.md already uses that address.
   - Analysis:
-    - analysis.md
-    - CNV: cnv.md
-    - Population-level drug resistance: drugres.md
-  - Blog:
-    - blog/index.md
-    - blog/analysis-blog.md
-    - blog/v100-release.md
+    - downstream-analysis/index.md
+    - Tutorials: downstream-analysis/tutorials.md
 
 plugins:
   - search
