@@ -64,21 +64,38 @@ The main reason for the new version is to cover more of the resistance markers i
 
 | Pool | Targets | Replaces |
 |:--|:--|:--|
-| **M1**.2 | 50 | **M1**.1 (41 targets) |
+| **M1**.2 | 50, including 6 in the [Ugandan add-on](#ugandan-add-on) | **M1**.1 (41 targets) |
 | **M2**.2 | 21 | **M2**.1 (15 targets) |
 
 **New codons compared with M1.1 and M2.1**
 
-| Gene | M1<span class="v">.2</span> | M2<span class="v">.2</span> |
-|:--|:--|:--|
-| crt | 160, 326, 367, 371 | 144, 145, 218, 220, 271, 343, 350, 352, 353, 356 |
-| k13 | – | 252, 413, 724 |
-| mdr1 | 1034, 1042 | – |
-| px1 | 1222, 1701, 1705 | – |
+| Gene | M1<span class="v">.2</span> | M1<span class="v">.2</span>, Ugandan add-on | M2<span class="v">.2</span> |
+|:--|:--|:--|:--|
+| crt | 160, 326, 367, 371 | – | 144, 145, 218, 220, 271, 343, 350, 352, 353, 356 |
+| k13 | – | – | 252, 413, 724 |
+| mdr1 | 1034, 1042 | – | – |
+| px1 | – | 1222, 1701, 1705 | – |
 
 - **Removed:** one coronin target, `Pf3D7_12_v3-2092682-2092852`. M1.2 still covers codons 50, 100 and 107.
 - **Not changed:** the 20 diversity targets, csp, hrp2 and hrp3, and the species targets. M1.addon also stays the same.
 - **As with version 1,** M1 and M2 go in separate reactions.
+
+### Ugandan add-on
+
+Six targets of M1.2 come in a separate tube, called the Ugandan add-on. It was made at the request of the Infectious Diseases Research Collaboration (IDRC) in Uganda, to follow more markers there. It is added to reaction 1 with the rest of M1.2, and isn't a reaction of its own.
+
+| Target | Gene | Codons covered |
+|:--|:--|:--|
+| `Pf3D7_05_v3-0959211-0959413` | mdr1 | 442–508\*, including 500. Already in M1.1 |
+| `Pf3D7_07_v3-0403109-0403301` | crt | 1–27\* |
+| `Pf3D7_07_v3-0893314-0893467` | px1 | 369\*–419 |
+| `Pf3D7_07_v3-0895789-0895973` | px1 | 1194\*–1255\*, including 1222 |
+| `Pf3D7_07_v3-0897158-0897345` | px1 | 1651–1712\*, including 1701 and 1705 |
+| `Pf3D7_13_v3-1725915-1726094` | k13 | 302\*–361\*. Already in R2.1 |
+
+\* Codon partly covered.
+
+### Primers
 
 ??? note "Extra primers for two crt targets"
     These two targets have a second forward primer, for parasites with a SNP where the first one binds. The reverse primer is the same.
