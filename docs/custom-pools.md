@@ -1,6 +1,8 @@
-# Using Bespoke Pools/Panels
+# Using Bespoke Panels
 
-This guide explains how to configure and use custom pools/panels that aren't included in the default pipeline configuration. If you think that the panel you are working with would be useful for others, then please [raise an issue](https://github.com/EPPIcenter/mad4hatter/issues) and label it as a feature request, or submit a pull request if you have already configured it for long-term use. 
+Bespoke panels are panels from other tools, which the pipeline can also run. They are not personalised versions of MAD4HatTeR or PfPHAST. Those are the WONDERLAND panels, and they are [already set up](execution.md#pre-configured-pools).
+
+This guide explains how to configure and use panels that aren't included in the default pipeline configuration. If you think that the panel you are working with would be useful for others, then please [raise an issue](https://github.com/EPPIcenter/mad4hatter/issues) and label it as a feature request, or submit a pull request if you have already configured it for long-term use. 
 
 ## Overview
 
@@ -9,7 +11,7 @@ The pipeline uses **pools** to organize targets. Each pool requires two specific
 - `amplicon_info.tsv` - Defines amplicon locations, primers, and target information
 - `targeted_reference.fasta` - Reference sequences for each amplicon. This can be generated within the pipeline by using the `--genome` flag with a full genome reference that covers all targets.
 
-By default, the pipeline includes pre-configured pools (e.g., D1, R1, R2). See [Pre-Configured Pools](execution.md#pre-configured-pools) for a full list. This page explains how to add your own custom pools. 
+By default, the pipeline includes pre-configured pools (e.g., D1, R1, R2). See [Pre-Configured Pools](execution.md#pre-configured-pools) for a full list. This page explains how to add a bespoke panel. In the pipeline settings it is called a custom pool. 
 
 !!! note "Pools vs. Panels"
     The term `pools` is used because MAD4HATTER is a modular panel that can be run by combining different pools depending on the use case. If your assay uses a single pool design, you can think of a pool as a panel and use one single pool to define the complete panel. 
@@ -20,7 +22,7 @@ By default, the pipeline includes pre-configured pools (e.g., D1, R1, R2). See [
 
 Use custom pools when:
 
-- You have a custom amplicon panel not included in the default configuration
+- You have data from another tool's amplicon panel that is not included in the default configuration
 - You want to add new amplicons to an existing panel
 - You're developing a new panel design
 

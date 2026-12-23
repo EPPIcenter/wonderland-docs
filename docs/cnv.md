@@ -2,7 +2,7 @@
 
 For copy number variation (CNV) estimation after running the MAD4HATTER pipeline, use [copy-number-variation](https://github.com/EPPIcenter/copy-number-variation). This tool is designed for targeted amplicon sequencing of *Plasmodium* and works with MAD4HATTER pipeline outputs.
 
-This tool was designed and validated on MAD4HatTeR and PfPHAST sequencing runs. Targets of interest include genes such as *HRP2*, *HRP3*, *MDR1*, *PM*, and *CRT*.
+This tool was designed and validated on MAD4HatTeR and PfPHAST sequencing runs. The method is described in the [MAD4HatTeR paper](https://doi.org/10.1038/s41598-025-94716-5). Targets of interest include genes such as *HRP2*, *HRP3*, *MDR1*, *PM*, and *CRT*.
 
 ## What It Provides
 

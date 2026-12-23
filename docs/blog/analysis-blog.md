@@ -38,7 +38,7 @@ A more formal approach involves structuring your allele data into [**PMO (Portab
 
 ## Downstream analyses
 
-With cleaned and merged allele tables, you’re ready to explore biological questions. A range of tools and workflows are available, many cataloged on [PGEforge](https://mrc-ide.github.io/PGEforge/), a community-driven platform for genomic epidemiology tools.
+With cleaned and merged allele tables, you’re ready to explore biological questions. A range of tools and workflows are available, many cataloged on [PGEforge](https://mrc-ide.github.io/PGEforge/), a community-driven platform for genomic epidemiology tools ([Ruybal-Pesántez et al. 2026](https://doi.org/10.4269/ajtmh.25-0418)).
 
 Below are some common analysis directions.
 
@@ -54,7 +54,7 @@ To simplify this process, the [*plasmodiumdrugres* Nextflow pipeline](https://gi
 
 ### Within-host genetic diversity
 
-For assessing diversity within infections, tools like **moire** are commonly used. See the [PGEforge pages on moire](https://mrc-ide.github.io/PGEforge/tutorials/moire/moire_background.html) for more information.
+For assessing diversity within infections, tools like **moire** ([Murphy and Greenhouse 2024](https://doi.org/10.1093/bioinformatics/btae619)) are commonly used. See the [PGEforge pages on moire](https://mrc-ide.github.io/PGEforge/tutorials/moire/moire_background.html) for more information.
 
 Key considerations:
 * Use **high-quality, filtered data** (post-QC)
@@ -68,7 +68,7 @@ As a sanity check, compare moire outputs to simpler naive estimates, such as:
 
 ### Between-sample relatedness
 
-To study genetic relatedness between samples, tools like **dcifer** can be used. [PGEforge also provides documentation and resources](https://mrc-ide.github.io/PGEforge/tutorials/dcifer/dcifer_background.html) to get started.
+To study genetic relatedness between samples, tools like **dcifer** ([Gerlovina et al. 2022](https://doi.org/10.1093/genetics/iyac126)) can be used. [PGEforge also provides documentation and resources](https://mrc-ide.github.io/PGEforge/tutorials/dcifer/dcifer_background.html) to get started.
 
 ### Non-falciparum species detection
 

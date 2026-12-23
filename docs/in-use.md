@@ -4,9 +4,9 @@ hide:
   - navigation
 ---
 
-# MAD4HatTeR in use
+# WONDERLAND in use
 
-Who is using MAD4HatTeR, and what they have learned with it.
+Who is using MAD4HatTeR and PfPHAST, and what they have learned.
 
 At least 24 laboratories use MAD4HatTeR or PfPHAST, according to the [PfPHAST preprint](https://doi.org/10.64898/2026.09.26.754026).
 
@@ -25,6 +25,7 @@ All of these used MAD4HatTeR.
 |:--|:--|:--|
 | Angola | Resistance markers in seven provinces, 2023 | [João et al. 2026](https://doi.org/10.4269/ajtmh.25-0226) |
 | Djibouti | The country's first therapeutic efficacy study, with resistance markers and hrp2/3 deletions | [Behaksra et al. 2026](https://doi.org/10.1093/ofid/ofag324) |
+| Ethiopia | The role of the mosquito *Anopheles stephensi* in an outbreak of drug- and diagnosis-resistant malaria in Dire Dawa, 2022 (an early version of the panel) | [Emiru et al. 2023](https://doi.org/10.1038/s41591-023-02641-9) |
 | Eswatini | Resistance markers, hrp2/3 deletions and relatedness, 2023 | [Nhlengethwa et al. 2026](https://doi.org/10.4269/ajtmh.25-0487) |
 | Mozambique | Resistance markers and population structure, 2021 and 2022 | [Boene et al. 2025](https://doi.org/10.1038/s41598-025-02166-w) |
 | Namibia | Resistance markers in the north, 2023 | [Eloff et al. 2025](https://doi.org/10.4269/ajtmh.24-0870) |

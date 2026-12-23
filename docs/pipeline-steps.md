@@ -18,7 +18,7 @@ The following sections explain what happens in each step. Click on each section 
 
 **What happens:**
 - Removes adapter dimers
-- Removes primer sequences
+- Removes primer sequences, with [cutadapt](https://doi.org/10.14806/ej.17.1.200)
 - Trims low-quality bases from the ends of reads
 - Filters out reads that are too short after trimming
 
@@ -28,7 +28,7 @@ The following sections explain what happens in each step. Click on each section 
 
 **What it does:** Identifies the actual biological sequences present in your samples by correcting sequencing errors.
 
-**Why it's needed:** Sequencing machines make errors. This step uses DADA2 to distinguish real biological sequences from sequencing errors, giving you accurate counts of each unique sequence.
+**Why it's needed:** Sequencing machines make errors. This step uses [DADA2](https://doi.org/10.1038/nmeth.3869) to distinguish real biological sequences from sequencing errors, giving you accurate counts of each unique sequence.
 
 **What happens:**
 - Corrects sequencing errors using a trained error model

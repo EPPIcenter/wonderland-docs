@@ -82,7 +82,7 @@ The main reason for the new version is to cover more of the resistance markers i
 
 ### Ugandan add-on
 
-Six targets of M1.2 come in a separate tube, called the Ugandan add-on. It was made at the request of the Infectious Diseases Research Collaboration (IDRC) in Uganda, to follow more markers there. It is added to reaction 1 with the rest of M1.2, and isn't a reaction of its own.
+Six targets of M1.2 come in a separate tube, called the Ugandan add-on. It was made at the request of the Infectious Diseases Research Collaboration (IDRC) in Uganda, to follow more markers there. They include px1 codons 1222, 1701 and 1705, a haplotype linked to lower susceptibility to lumefantrine and artemisinin in Uganda ([Niaré et al. 2026](https://doi.org/10.1038/s41591-026-04590-5)). It is added to reaction 1 with the rest of M1.2, and isn't a reaction of its own.
 
 | Target | Gene | Codons covered |
 |:--|:--|:--|

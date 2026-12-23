@@ -4,7 +4,7 @@ This page describes all customizable parameters in the MAD4HATTER pipeline, orga
 
 ## Cutadapt Parameters
 
-Cutadapt handles adapter removal, primer trimming, and quality filtering. These parameters control the demultiplexing and quality control steps.
+[Cutadapt](https://doi.org/10.14806/ej.17.1.200) handles adapter removal, primer trimming, and quality filtering. These parameters control the demultiplexing and quality control steps.
 
 | Parameter | Description | Default | When to Adjust |
 |:---------:|:------------|:--------|:---------------|
@@ -41,7 +41,7 @@ For more information about Cutadapt parameters, refer to the [Cutadapt documenta
 
 ## DADA2 Parameters
 
-DADA2 infers amplicon sequences and can be tuned depending on your needs. These parameters control the sequence inference module.
+[DADA2](https://doi.org/10.1038/nmeth.3869) infers amplicon sequences and can be tuned depending on your needs. These parameters control the sequence inference module.
 
 | Parameter | Description | Default |
 |:---------:|:------------|:--------|

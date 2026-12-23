@@ -67,7 +67,7 @@ nav:
     - Advanced Pipeline Parameters: parameters.md
     - Pipeline Outputs: pipeline-outputs.md
     - Pipeline Resources: resources.md
-    - Bespoke Pools/Panels: custom-pools.md
+    - Bespoke Panels (from Other Tools): custom-pools.md
     - Pipeline Steps: pipeline-steps.md
     - Quality Control: qc.md
   - Analysis:
@@ -80,7 +80,7 @@ nav:
     - Panels: nanopore/panels.md
     - Wet lab: nanopore/wet-lab.md
     - Bioinformatics: nanopore/bioinformatics.md
-  - MAD4HatTeR in use: in-use.md
+  - WONDERLAND in use: in-use.md
   - Blog:
     - blog/index.md
     - blog/analysis-blog.md

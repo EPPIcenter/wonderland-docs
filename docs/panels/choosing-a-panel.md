@@ -14,11 +14,12 @@ The lab workflow and the pipeline are the same for both, so you can start with o
 |:--|:--|
 | Which drug resistance markers are circulating? | PfPHAST |
 | Are there hrp2 or hrp3 deletions? | PfPHAST |
-| Is this a recrudescence or a new infection? | PfPHAST |
+| Is this a recrudescence or a new infection? | PfPHAST, with [Aster](https://doi.org/10.1128/aac.01411-25) to classify each recurrence |
 | How are infections related, and which ones are imported? | MAD4HatTeR |
 | How diverse are the parasites, and how is that changing? | MAD4HatTeR |
 | What is happening in less established resistance genes, or in vaccine targets other than csp? | MAD4HatTeR |
-| Something neither panel covers | A [bespoke panel](../custom-pools.md) |
+
+**Using a panel from another tool, such as AMPLseq?** You can still analyse the data with our pipeline. Some of these panels are [already set up](../execution.md#pre-configured-pools), and you can add others as [bespoke panels](../custom-pools.md).
 
 ## Side by side
 

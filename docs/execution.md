@@ -82,12 +82,12 @@ The pipeline includes several pre-configured pools that are ready to use. These 
 | **M2.1** | 15 targets for drug and diagnostic resistance, Plasmodium spp. identification, csp, and 10 diversity targets. "Minimal" set for prioritary markers and TES classification. Complements M1.1 for missing codons | M2 | - |
 | **M1.addon** | 4 targets for P. vivax, P. malariae, P. ovale and P. knowlesii mitochondrial cytb targets for increased sensitivity in non-Pf detection (recommended to add to M1.1) | - | - |
 | **Other Pools/ Panels** |
-| **4cast** | 4CAST is a small multiplex of four highly polymorphic antigenic loci: CSP, AMA1, SERA2 and TRAP. For more information, see LaVerriere et al. (2021). | - | - |
-| **ama1** | A single-target panel for analyzing diversity in the apical membrane antigen 1 (AMA1) gene, which is important for invasion of red blood cells by Plasmodium parasites. This panel is useful for studying AMA1 genetic diversity and population structure. For more information, see Miller et al. (2017). | - | - |
-| **AMPLseq** | 129-locus panel composed of drug resistance markers, highly diverse loci for inferring relatedness, and a locus to detect Plasmodium vivax co-infection. For more information, see LaVerriere et al. (2021). | - | - |
-| **spotmalaria_grc1** | Spot malaria pool for GRC1 targets. For more information, see Jacob CG et al. (2021)| - | - |
-| **spotmalaria_grc2** | Spot malaria pool for GRC2 targets. For more information, see Jacob CG et al. (2021)| - | - |
-| **spotmalaria_spec** | Spot malaria pool for species identification targets. For more information, see Jacob CG et al. (2021)| - | - |
+| **4cast** | 4CAST is a small multiplex of four highly polymorphic antigenic loci: CSP, AMA1, SERA2 and TRAP. For more information, see [LaVerriere et al. (2022)](https://doi.org/10.1111/1755-0998.13622). | - | - |
+| **ama1** | A single-target panel for analyzing diversity in the apical membrane antigen 1 (AMA1) gene, which is important for invasion of red blood cells by Plasmodium parasites. This panel is useful for studying AMA1 genetic diversity and population structure. For more information, see [Miller et al. (2017)](https://doi.org/10.1186/s12936-017-2137-9). | - | - |
+| **AMPLseq** | 129-locus panel composed of drug resistance markers, highly diverse loci for inferring relatedness, and a locus to detect Plasmodium vivax co-infection. For more information, see [LaVerriere et al. (2022)](https://doi.org/10.1111/1755-0998.13622). | - | - |
+| **spotmalaria_grc1** | Spot malaria pool for GRC1 targets. For more information, see [Jacob CG et al. (2021)](https://doi.org/10.7554/eLife.62997)| - | - |
+| **spotmalaria_grc2** | Spot malaria pool for GRC2 targets. For more information, see [Jacob CG et al. (2021)](https://doi.org/10.7554/eLife.62997)| - | - |
+| **spotmalaria_spec** | Spot malaria pool for species identification targets. For more information, see [Jacob CG et al. (2021)](https://doi.org/10.7554/eLife.62997)| - | - |
 | **v1** | Version 1 of the MADHatTeR panel | - | - |
 | **v2** | Version 2 of the MADHatTeR panel | - | - |
 
@@ -114,8 +114,8 @@ The pipeline will automatically locate the configuration files for these pools. 
 !!! tip "Combining Pools"
     You can combine any of the pre-configured pools by listing them as a comma-separated list. The pipeline will process all targets from the specified pools together.
 
-!!! note "Custom Pools"
-    If you need to create your own custom pools or panels, see the [Custom Pools](custom-pools.md) page for detailed instructions.
+!!! note "Bespoke Panels"
+    To run a panel from another tool that is not listed here, see the [Bespoke Panels](custom-pools.md) page for detailed instructions.
 
 ---
 
@@ -277,7 +277,7 @@ This displays the complete help message with all pipeline parameters.
 - **Review outputs**: See [Pipeline Outputs](pipeline-outputs.md) for details on what files are generated
 - **Customize parameters**: See [Advanced Pipeline Parameters](parameters.md) for all parameter options
 - **Configure resources**: See [Pipeline Resources](resources.md) for computational resource settings
-- **Use custom pools**: See [Custom Pools](custom-pools.md) for setting up bespoke amplicon panels
+- **Use bespoke panels**: See [Bespoke Panels](custom-pools.md) for running panels from other tools
 - **Understand modules**: See [Core Pipeline Modules](modules/core-pipeline/index.md) for details on each processing step
 
 

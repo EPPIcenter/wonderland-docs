@@ -16,7 +16,7 @@ Below are the key changes to running the pipeline.
 2. `--pools` has been added.
 3. `--target` has been removed. 
 
-`--pools` replaces `--target`. This allows for multiple pools to be listed, and the pipeline will automatically extract target information, references, and resmarkers depending on the combination of pools that you supply. This means that references only need to be supplied if you want to run something bespoke, for example by using `--genome` or `refseq_fasta` to supply your own full genome or targeted reference sequences, or `--resmarker_info` to supply a different table of resmarkers. 
+`--pools` replaces `--target`. This allows for multiple pools to be listed, and the pipeline will automatically extract target information, references, and resmarkers depending on the combination of pools that you supply. This means that references only need to be supplied if you want to run something that isn't pre-configured, for example by using `--genome` or `refseq_fasta` to supply your own full genome or targeted reference sequences, or `--resmarker_info` to supply a different table of resmarkers. 
 
 For pre-configured pools, you can run a command like the one below. The pipeline will handle the rest. 
 
