@@ -1,10 +1,10 @@
 # Panel design
 
-This section will help you choose a panel and see what each primer pool covers. It is still being written.
+This section helps you choose a panel and see what each primer pool covers.
 
-- [Choosing a panel](choosing-a-panel.md)
-- [Pools and targets](pools-and-targets.md)
-- [Gene schemes](gene-schemes.md)
-- [Design history](design-history.md)
+- [Choosing a panel](choosing-a-panel.md) (coming soon)
+- [Pools and targets](pools-and-targets.md): what is in each pool, with primers and coordinates
+- [Gene schemes](gene-schemes.md): where the amplicons fall on each gene
+- [Release notes](release-notes.md): what changed in each release
 
-Until then, the pipeline section lists the [pre-configured pools](../execution.md#pre-configured-pools).
+To run the pipeline on these pools, see [pre-configured pools](../execution.md#pre-configured-pools).

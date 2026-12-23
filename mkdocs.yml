@@ -49,7 +49,7 @@ nav:
     - Choosing a panel: panel-design/choosing-a-panel.md
     - Pools and targets: panel-design/pools-and-targets.md
     - Gene schemes: panel-design/gene-schemes.md
-    - Design history: panel-design/design-history.md
+    - Release notes: panel-design/release-notes.md
   - Wet lab:
     - wet-lab/index.md
     - Protocols: wet-lab/protocols.md
